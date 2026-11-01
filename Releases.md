@@ -1,5 +1,15 @@
 # Releases
 
+Until 1.0.0 the formats (the `.pmpa` and its stream) may change from one
+release to the next: keep the originals, or the release that made a
+`.pmpa`. From 1.0.0 on, what is published is read for ever.
+
+## Next (on main, not released)
+
+- Album covers: the JPEG pictures of ID3v2 tags recompressed by the
+  vendored PJA 0.6.2 (stream version 8); PNG ones stay bytes until PPA has
+  a release.
+
 ## [0.1.0](https://github.com/YadeWira/PMPA/releases/tag/v0.1.0) (01/11/2026)
 
 The first release: lossless recompression of MPEG audio, Layer I, II and
@@ -16,5 +26,6 @@ frames cut short), back byte for byte.
 - Six platforms: Linux x86-64, x86 and arm64, macOS arm64, Windows x64 and
   x86 (from XP on).
 
-Stream version 7. (Versions 1 to 6 were never released; the decoder still
-reads them, and the tests make sure it does.)
+Stream version 7. Until 1.0.0 the formats may change with no promise: a
+`.pmpa` made by 0.1.0 may not open in a later release (the family's rule:
+they freeze at 1.0.0).
