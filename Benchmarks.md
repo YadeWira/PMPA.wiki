@@ -46,8 +46,9 @@ Two Xeon E5-2697A v4 (64 threads), with other work running.
 | the corpus's 24 MPEG files (31.4 MB), 8 threads: compress / extract | 22.5 s / 6.3 s |
 
 PMPA is slower than packMP3: its models mix several contexts for every
-decision. Layer III's hot loop is in C (clang 19); Layer I and II's is
-still Pascal, and is next.
+decision. Their hot loops are in C (clang 19), Layer III's and Layer I
+and II's. On the 56 Layer I and II streams from samples.ffmpeg.org, 8
+threads: compress 13.3 s, extract 6.9 s.
 
 ## How it was measured
 
