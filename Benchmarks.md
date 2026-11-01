@@ -10,7 +10,7 @@ not take counts at its own size.
 The 11 Layer III files of a public corpus of sample files (24.2 MB), against
 [packMP3](https://github.com/YadeWira/packMP3) 3.0f:
 
-| | packMP3 3.0f | PMPA (stream 7) |
+| | packMP3 3.0f | PMPA 0.1.0 |
 |---|---|---|
 | size | 84.36% (it stores one of the 11 as it is) | **84.12%** |
 
@@ -23,7 +23,7 @@ faster (below).
 53 Layer II streams from [samples.ffmpeg.org](https://samples.ffmpeg.org)
 (42.9 MB), against [packMP2](https://github.com/YadeWira/packMP2) 0.8:
 
-| | packMP2 0.8, zstd 9 | packMP2 0.8, zpaq 5 | PMPA (stream 7) |
+| | packMP2 0.8, zstd 9 | packMP2 0.8, zpaq 5 | PMPA 0.1.0 |
 |---|---|---|---|
 | size | 87.07% | 76.95% (one file not taken) | **72.17%** |
 

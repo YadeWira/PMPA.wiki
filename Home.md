@@ -31,18 +31,21 @@ PMPA belongs to a family of recompressors that share that rule.
 | [PAIA](https://github.com/YadeWira/PAIA) | animated images (GIF, WebP, FLI/FLC, ANI, ...) | (new) |
 | [PJA](https://github.com/YadeWira/PJA) | JPEG and JPEG-LS | [packJPG](https://github.com/YadeWira/packJPG) |
 
-**Status: in development, no release yet.** Every layer is modelled and
-the command works end to end; it is slow for now (see [[Benchmarks]]).
-Build it from source: [[Building]].
+**Latest release: [0.1.0](https://github.com/YadeWira/PMPA/releases/tag/v0.1.0)**, for Linux
+(x86-64, x86, arm64), macOS (Apple silicon) and Windows (x64, and x86 from
+XP on): [[Installing]]. It is slower than packMP3 (see [[Benchmarks]]).
 
 ## Pages
 
+- [[Installing]]: the release binaries for each platform, and checking them
 - [[Using pmpa|Using-pmpa]]: commands, switches, examples
 - [[What PMPA handles|What-PMPA-handles]]: which files, and what goes as bytes
 - [[Benchmarks]]: size and speed against packMP3 and packMP2, and how it was measured
 - [[Building]]: from source, and running the tests
 - [[Source layout|Source-layout]] and [[FreePascal pitfalls|FreePascal-pitfalls]]: for contributors
+- [[Platforms]]: what is built and tested where
 - [[How it works|How-it-works]]: a short tour, with links to the full notes
+- [[Releases]]: what each version changed
 
 The repository's own documents go deeper:
 [CLI.md](https://github.com/YadeWira/PMPA/blob/main/doc/CLI.md) (the
