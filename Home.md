@@ -1,0 +1,45 @@
+# PMPA
+
+**packMediaPlayer Algorithm.** PMPA recompresses **MPEG audio** (MP1, MP2
+and MP3) without loss: an MP3 shrinks by about a sixth, an MP2 by about a
+quarter, and `pmpa x` gives back the original **byte for byte**. It is
+written in FreePascal, with some x86-64 assembly and no libraries, and is
+tested on Linux, macOS and Windows. PMPA is the successor of
+[packMP3](https://github.com/YadeWira/packMP3) and
+[packMP2](https://github.com/YadeWira/packMP2): written from scratch, with
+a codec and format of its own; it does not read their files.
+
+```sh
+pmpa a song.mp3          # -> song.pmpa
+pmpa x song.pmpa         # -> song.mp3, the same file byte for byte
+```
+
+Nothing is written under an output's name unless it verified: `a`
+decompresses its own result and compares it with the input first, and `x`
+checks the size and the BLAKE3 hash the `.pmpa` carries.
+
+**Status: in development, no release yet.** Every layer is modelled and
+the command works end to end; it is slow for now (see [[Benchmarks]]).
+Build it from source: [[Building]].
+
+## Pages
+
+- [[Using pmpa|Using-pmpa]]: commands, switches, examples
+- [[What PMPA handles|What-PMPA-handles]]: which files, and what goes as bytes
+- [[Benchmarks]]: size and speed against packMP3 and packMP2, and how it was measured
+- [[Building]]: from source, and running the tests
+- [[Source layout|Source-layout]] and [[FreePascal pitfalls|FreePascal-pitfalls]]: for contributors
+- [[How it works|How-it-works]]: a short tour, with links to the full notes
+
+The repository's own documents go deeper:
+[CLI.md](https://github.com/YadeWira/PMPA/blob/main/doc/CLI.md) (the
+command), [CODEC.md](https://github.com/YadeWira/PMPA/blob/main/doc/CODEC.md)
+(the codec, everything measured and tried),
+[FORMAT.md](https://github.com/YadeWira/PMPA/blob/main/doc/FORMAT.md) (the
+`.pmpa` file) and
+[POLICY.md](https://github.com/YadeWira/PMPA/blob/main/doc/POLICY.md).
+
+PMPA is one of a family: [PJA](https://github.com/YadeWira/PJA) (JPEG),
+[PPA](https://github.com/YadeWira/PPA) (PNG) and
+[PRA](https://github.com/YadeWira/PRA) (raster images). Its container,
+arithmetic coder, BLAKE3 and context-mixing pieces come from PJA.
