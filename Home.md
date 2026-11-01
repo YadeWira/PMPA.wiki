@@ -19,6 +19,18 @@ Nothing is written under an output's name unless it verified: `a`
 decompresses its own result and compares it with the input first, and `x`
 checks the size and the BLAKE3 hash the `.pmpa` carries.
 
+## The family
+
+PMPA belongs to a family of recompressors that share that rule.
+
+| Sibling | Formats | Successor of |
+|---|---|---|
+| **PMPA** | MPEG audio (MP1, MP2, MP3) | [packMP3](https://github.com/YadeWira/packMP3), [packMP2](https://github.com/YadeWira/packMP2) |
+| [PRA](https://github.com/YadeWira/PRA) | raster images (PNM, BMP, HDR, TGA, PCX, ...) | packPNM |
+| [PPA](https://github.com/YadeWira/PPA) | the PNG family (PNG, APNG, MNG, JNG) | [packPNG](https://github.com/YadeWira/packPNG) |
+| [PAIA](https://github.com/YadeWira/PAIA) | animated images (GIF, WebP, FLI/FLC, ANI, ...) | (new) |
+| [PJA](https://github.com/YadeWira/PJA) | JPEG and JPEG-LS | [packJPG](https://github.com/YadeWira/packJPG) |
+
 **Status: in development, no release yet.** Every layer is modelled and
 the command works end to end; it is slow for now (see [[Benchmarks]]).
 Build it from source: [[Building]].
@@ -40,7 +52,5 @@ command), [CODEC.md](https://github.com/YadeWira/PMPA/blob/main/doc/CODEC.md)
 `.pmpa` file) and
 [POLICY.md](https://github.com/YadeWira/PMPA/blob/main/doc/POLICY.md).
 
-PMPA is one of a family: [PJA](https://github.com/YadeWira/PJA) (JPEG),
-[PPA](https://github.com/YadeWira/PPA) (PNG) and
-[PRA](https://github.com/YadeWira/PRA) (raster images). Its container,
-arithmetic coder, BLAKE3 and context-mixing pieces come from PJA.
+Its container, arithmetic coder, BLAKE3 and context-mixing pieces come
+from [PJA](https://github.com/YadeWira/PJA).
