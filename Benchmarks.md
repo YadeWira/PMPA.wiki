@@ -10,9 +10,9 @@ not take counts at its own size.
 The 11 Layer III files of a public corpus of sample files (24.2 MB), against
 [packMP3](https://github.com/YadeWira/packMP3) 3.0f:
 
-| | packMP3 3.0f | PMPA (stream 6) |
+| | packMP3 3.0f | PMPA (stream 7) |
 |---|---|---|
-| size | 84.36% (it stores one of the 11 as it is) | **84.07%** |
+| size | 84.36% (it stores one of the 11 as it is) | **84.12%** |
 
 PMPA is smaller on the set, on 8 of the 11 files one by one, and takes
 every file; packMP3 is smaller on 3 of them (by 0.4 to 3.7%), and much
@@ -23,11 +23,11 @@ faster (below).
 53 Layer II streams from [samples.ffmpeg.org](https://samples.ffmpeg.org)
 (42.9 MB), against [packMP2](https://github.com/YadeWira/packMP2) 0.8:
 
-| | packMP2 0.8, zstd 9 | packMP2 0.8, zpaq 5 | PMPA (stream 6) |
+| | packMP2 0.8, zstd 9 | packMP2 0.8, zpaq 5 | PMPA (stream 7) |
 |---|---|---|---|
-| size | 87.07% | 76.95% (one file not taken) | **72.13%** |
+| size | 87.07% | 76.95% (one file not taken) | **72.17%** |
 
-And the corpus's own 13 Layer II files (7.2 MB): PMPA 78.39%.
+And the corpus's own 13 Layer II files (7.2 MB): PMPA 78.40%.
 
 ## Layer I (MP1)
 
@@ -40,15 +40,17 @@ Two Xeon E5-2697A v4 (64 threads), with other work running.
 
 | | |
 |---|---|
-| one 6.5 MB MP3: compress, 1 thread / 2 threads | 12.1 s / 6.1 s |
-| the same file: extract | 4.7 s |
+| one 6.5 MB MP3 (4 bands): compress, 1 / 2 / 4 threads | 12.1 s / 6.6 s / 3.6 s |
+| the same file: extract, 1 / 2 / 4 threads | 5.2 s / 3.0 s / 1.6 s |
 | packMP3 3.0f, the same file, compress | 2.0 s |
-| the corpus's 24 MPEG files (31.4 MB), 8 threads: compress / extract | 22.5 s / 6.3 s |
+| the corpus's 24 MPEG files (31.4 MB), 8 threads: compress / extract | 19.3 s / 5.6 s |
 
 PMPA is slower than packMP3: its models mix several contexts for every
-decision. Their hot loops are in C (clang 19), Layer III's and Layer I
-and II's. On the 56 Layer I and II streams from samples.ffmpeg.org, 8
-threads: compress 13.3 s, extract 6.9 s.
+decision. Their hot loops are in C (clang 19), and since stream 7 a file
+is coded in bands of 2 MiB, at once on several threads (the cut costs
+0.05 points). On the 56 Layer I and II streams from samples.ffmpeg.org, 8
+threads: compress 8.5 s, extract 4.5 s. The machine had other work
+running: the times are rough.
 
 ## How it was measured
 
