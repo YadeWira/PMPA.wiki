@@ -6,13 +6,14 @@ byte of it, whatever is around the frames.
 ## The frames
 
 - **Layer III** (MP3): MPEG-1, MPEG-2 and MPEG-2.5; every block type
-  (long, short, mixed, start, stop); stereo, joint (MS and intensity),
-  dual channel, mono; with or without CRC; CBR, VBR, ABR and free format;
+  (long, short, mixed, start, stop); stereo, joint stereo, dual channel,
+  mono; with or without CRC; CBR, VBR, ABR and free format;
   the bit reservoir across frames. A granule's Huffman-coded values are
   decoded and modelled; bits some encoders leave after the last value are
   kept as they are.
-- **Layer II** (MP2): MPEG-1 (every allocation table) and MPEG-2 at the
-  lower sample rates; the joint stereo bound; with or without CRC; free
+- **Layer II** (MP2): MPEG-1 with ISO's four allocation tables (three of
+  them met in the test files: the fourth is for 32 kHz at 48 kbit/s a
+  channel or less) and MPEG-2 at the lower sample rates; the joint stereo bound; with or without CRC; free
   format. A grouped code word above what its levels allow (some encoders
   write them) is kept as it is.
 - **Layer I** (MP1): MPEG-1 and MPEG-2.
@@ -26,8 +27,8 @@ and every CRC matches.
 
 Kept, and coded as bytes:
 
-- ID3v2 tags (anywhere, one or several), ID3v1, APE (v1 and v2) and
-  Lyrics3 v2 at the end;
+- ID3v2 tags (anywhere, one or several), ID3v1, APE and Lyrics3 v2 at
+  the end;
 - padding, junk before, between and after the frames, a container's
   header, a frame the file cuts short;
 - several streams one after the other (other sample rates, other layers).

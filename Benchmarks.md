@@ -14,8 +14,9 @@ The 11 Layer III files of a public corpus of sample files (24.2 MB), against
 |---|---|---|
 | size | 84.36% (it stores one of the 11 as it is) | **84.07%** |
 
-PMPA is smaller on the set and takes every file; packMP3 is smaller on
-most of the files one by one, and much faster (below).
+PMPA is smaller on the set, on 8 of the 11 files one by one, and takes
+every file; packMP3 is smaller on 3 of them (by 0.4 to 3.7%), and much
+faster (below).
 
 ## Layer II (MP2)
 
@@ -39,14 +40,14 @@ Two Xeon E5-2697A v4 (64 threads), with other work running.
 
 | | |
 |---|---|
-| one 6.5 MB MP3: compress, 1 thread / 2 threads | 18.1 s / 10.3 s |
-| the same file: extract | 9.8 s |
+| one 6.5 MB MP3: compress, 1 thread / 2 threads | 12.1 s / 6.1 s |
+| the same file: extract | 4.7 s |
 | packMP3 3.0f, the same file, compress | 2.0 s |
-| the corpus's 24 MPEG files (31.4 MB), 8 threads: compress / extract | 31.3 s / 10.5 s |
+| the corpus's 24 MPEG files (31.4 MB), 8 threads: compress / extract | 22.5 s / 6.3 s |
 
-PMPA is slow for now: its models mix several contexts for every decision,
-in Pascal. The family's way to speed, a model's hot loop in C as PJA's, is
-the next step.
+PMPA is slower than packMP3: its models mix several contexts for every
+decision. Layer III's hot loop is in C (clang 19); Layer I and II's is
+still Pascal, and is next.
 
 ## How it was measured
 

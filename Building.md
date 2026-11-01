@@ -1,13 +1,21 @@
 # Building
 
-It needs FreePascal 3.2 (and Python 3 for the tests' source guards).
+It needs FreePascal 3.2 and a C compiler, clang or gcc (and Python 3 for
+the tests' source guards).
 
 ```sh
 git clone https://github.com/YadeWira/PMPA.git
 cd PMPA
-fpc -O3 -dPMPA_FAST -Fupas -Fipas -FUbuild -opmpa pas/pmpacli.pas   # the command
-./run_tests.sh                                                       # every test
+CC=clang pas/build_c.sh build/c                                               # the C part
+fpc -O3 -dPMPA_FAST -Fupas -Fipas -Fobuild/c -FUbuild -opmpa pas/pmpacli.pas   # the command
+./run_tests.sh                                                                 # every test
 ```
+
+The C part is the hot loop of Layer III's model (`pas/pmpal3c.c`): it
+calls no library, so `build_c.sh` works the same with a cross compiler
+(`CC=x86_64-w64-mingw32-gcc`, `CC=i686-w64-mingw32-gcc`, `CC="clang -m32"`).
+It writes the same streams as the Pascal it stands for: `PMPA_NOC=1` takes
+the Pascal path, and the suite and CI compare the two on every platform.
 
 `-dPMPA_FAST` turns off range and overflow checks in the models and the
 coder, where they cost most. A build without it is the checked reference;
@@ -26,7 +34,8 @@ cases (one that runs none is not green):
   read and written back, the CRCs, the bit reservoir;
 - Layer I and II: every frame's fields read and written back, the CRCs;
 - the codec: every sample there and back, every earlier stream version
-  still read, damaged streams, verifying on a second thread;
+  still read, damaged streams, verifying on a second thread, and the C,
+  the assembly and the fast build writing the same streams as the Pascal;
 - the `.pmpa` file: every format error, in the writer and the reader;
 - safe output writing, and the command from the outside (round trips,
   existing outputs, links, damage, threads: 20 runs with 8 threads).

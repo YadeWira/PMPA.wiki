@@ -8,7 +8,8 @@
 | `pas/pmpal12.pas` | Layer I and II: a frame's fields read and written bit for bit; the allocation tables |
 | `pas/pmpaarith.pas` | the binary arithmetic coder (from PJA) |
 | `pas/pmpamodel.pas` | counters, the logistic mixer (SSE4.1 assembly, chosen at run time) and the APM (from PJA) |
-| `pas/pmpacodec.pas` | the compressed stream, every version, verified when compressing |
+| `pas/pmpacodec.pas` | the compressed stream, every version, verified when compressing (on a second thread when there is one) |
+| `pas/pmpal3c.c`, `pas/pmpac.pas`, `pas/build_c.sh` | Layer III's values in C (the same streams as the Pascal), its Pascal side, and its build |
 | `pas/pmpablake3.pas` | BLAKE3, checked against the official implementation (from PJA) |
 | `pas/pmpaformat.pas`, `pas/pmpalimits.pas` | the `.pmpa` file: header, size, hash, extension |
 | `pas/pmpapack.pas` | codec and format together, in the order that makes it safe |

@@ -3,7 +3,8 @@
 **packMediaPlayer Algorithm.** PMPA recompresses **MPEG audio** (MP1, MP2
 and MP3) without loss: an MP3 shrinks by about a sixth, an MP2 by about a
 quarter, and `pmpa x` gives back the original **byte for byte**. It is
-written in FreePascal, with some x86-64 assembly and no libraries, and is
+written in FreePascal, with its hot loop in C, some x86-64 assembly and no
+libraries, and is
 tested on Linux, macOS and Windows. PMPA is the successor of
 [packMP3](https://github.com/YadeWira/packMP3) and
 [packMP2](https://github.com/YadeWira/packMP2): written from scratch, with
