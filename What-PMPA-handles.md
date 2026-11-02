@@ -28,7 +28,9 @@ and every CRC matches.
 Kept, and coded as bytes:
 
 - ID3v2 tags (anywhere, one or several), ID3v1, APE and Lyrics3 v2 at
-  the end;
+  the end; since 0.2.0 the JPEG pictures inside ID3v2 tags (album covers)
+  are recompressed by PJA, whatever their MIME type says and unsynchronised
+  or not; other pictures (PNG, GIF, BMP, WebP) stay bytes for now;
 - padding, junk before, between and after the frames, a container's
   header, a frame the file cuts short;
 - several streams one after the other (other sample rates, other layers).

@@ -10,7 +10,7 @@ not take counts at its own size.
 The 11 Layer III files of a public corpus of sample files (24.2 MB), against
 [packMP3](https://github.com/YadeWira/packMP3) 3.0f:
 
-| | packMP3 3.0f | PMPA 0.1.0 |
+| | packMP3 3.0f | PMPA 0.2.0 |
 |---|---|---|
 | size | 84.36% (it stores one of the 11 as it is) | **84.12%** |
 
@@ -18,12 +18,27 @@ PMPA is smaller on the set, on 8 of the 11 files one by one, and takes
 every file; packMP3 is smaller on 3 of them (by 0.4 to 3.7%), and much
 faster (below).
 
+## MP3 with a cover
+
+55 MP3 files from archive.org whose ID3v2 tag holds a JPEG cover (an
+original file of each of 300 items of its netlabels, open-source audio,
+LibriVox and music collections, the first MB of each): packMP3
+recompresses covers with packJPG, PMPA with PJA.
+
+| | packMP3 3.0f (`a -p`, covers on) | PMPA 0.1.0 | PMPA 0.2.0 |
+|---|---|---|---|
+| size | 82.49% (fails on 4) | 84.51% | **79.60%** |
+| on the 51 packMP3 takes | 81.37% | 84.48% | **79.38%** |
+
+A cover weighs more in the first MB than in a whole file: in a 5 to 10 MB
+MP3 the gain is smaller.
+
 ## Layer II (MP2)
 
 53 Layer II streams from [samples.ffmpeg.org](https://samples.ffmpeg.org)
 (42.9 MB), against [packMP2](https://github.com/YadeWira/packMP2) 0.8:
 
-| | packMP2 0.8, zstd 9 | packMP2 0.8, zpaq 5 | PMPA 0.1.0 |
+| | packMP2 0.8, zstd 9 | packMP2 0.8, zpaq 5 | PMPA 0.2.0 |
 |---|---|---|---|
 | size | 87.07% | 76.95% (one file not taken) | **72.17%** |
 

@@ -31,7 +31,7 @@ PMPA belongs to a family of recompressors that share that rule.
 | [PAIA](https://github.com/YadeWira/PAIA) | animated images (GIF, WebP, FLI/FLC, ANI, ...) | (new) |
 | [PJA](https://github.com/YadeWira/PJA) | JPEG and JPEG-LS | [packJPG](https://github.com/YadeWira/packJPG) |
 
-**Latest release: [0.1.0](https://github.com/YadeWira/PMPA/releases/tag/v0.1.0)**, for Linux
+**Latest release: [0.2.0](https://github.com/YadeWira/PMPA/releases/tag/v0.2.0)**, for Linux
 (x86-64, x86, arm64), macOS (Apple silicon) and Windows (x64, and x86 from
 XP on): [[Installing]]. It is slower than packMP3 (see [[Benchmarks]]).
 
