@@ -5,6 +5,15 @@ formats are not frozen yet: a release may write a new stream version, which
 older releases refuse cleanly; they freeze in a 0.9.x
 ([doc/STABILITY.md](https://github.com/YadeWira/PMPA/blob/main/doc/STABILITY.md)).
 
+## [0.3.1](https://github.com/YadeWira/PMPA/releases/tag/v0.3.1) (12/11/2026)
+
+- `x --keep-corrupt` now keeps an output whose size is not the one the
+  `.pmpa` declares (a damaged descriptor), as `NAME.corrupt`, with what the
+  stream gives within `--max-output`
+  ([#1](https://github.com/YadeWira/PMPA/issues/1)). Without
+  `--keep-corrupt` nothing changes: rc 1, nothing written.
+- The formats are unchanged: the same `.pmpa` files as 0.3.0.
+
 ## [0.3.0](https://github.com/YadeWira/PMPA/releases/tag/v0.3.0) (11/11/2026)
 
 - The family's command (PJA's): `t`, `info`, `report` (no audio, no tag
