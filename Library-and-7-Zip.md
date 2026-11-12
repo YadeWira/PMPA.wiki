@@ -1,21 +1,72 @@
 # Library and 7-Zip
 
-**Not there yet.** PMPA will ship `libpmpa`, as
-[PJA](https://github.com/YadeWira/PJA/wiki/Library-and-7-Zip) and PPA do:
-a C library (`pmpa.h`) that is, in the same file, a codec for
-[7-Zip](https://7-zip.org) and
-[7-Zip-zstd](https://github.com/mcmilk/7-Zip-zstd), so that
+Since 0.5.0 every release has a `pmpa-<version>-lib-<platform>` archive:
+`libpmpa` (`pmpa.dll`, `pmpa.so` or `pmpa.dylib`), its header `pmpa.h` and
+`LIBRARY.md`. The one file is two things, as PJA's and PPA's are.
+
+## A codec for 7-Zip and 7-Zip-zstd
+
+Put the library in the `Codecs` folder next to 7-Zip (create it if it is
+not there):
+
+- Windows: next to `7z.exe`, for [7-Zip](https://7-zip.org) or
+  [7-Zip-zstd](https://github.com/mcmilk/7-Zip-zstd), the 64-bit library
+  for 64-bit 7-Zip, the 32-bit one for 32-bit;
+- Linux and macOS: next to `7z` and `7z.so`, 7-Zip 23 or later (not p7zip).
+
+`7z i` then lists `37F20 PMPA`, and
 
 ```sh
-7z a -m0=PMPA -m1=LZMA2 music.7z music/
+7z a -m0=PMPA -m1=LZMA2 music.7z music/     # 7-Zip
+7z a -m0=PMPA -m1=zstd  music.7z music/     # 7-Zip-zstd
+7z x music.7z
 ```
 
-recompresses the MPEG audio of the solid block and passes every other byte
-on.
+**From 7-Zip's window:** in *Add to archive* (archive format `7z`), write
+`0=PMPA 1=LZMA2` in **Parameters**.
 
-Its methods will take 7-Zip's experimental IDs `03 7F 20` to `03 7F 2F`,
-the family's share for PMPA, until PMPA has an ID of its own (that is what
-1.0.0 brings); archives written with the experimental ones keep opening.
+PMPA goes first in the chain as a filter: it finds the runs of MPEG audio
+frames in the solid block (with the ID3v2 tag before each and the ID3v1
+tag after), recompresses each one that comes back byte for byte, and
+passes every other byte on to LZMA2 or zstd. **Extracting needs the plugin
+too.**
 
-Until then: `pmpa a` the files, then archive the `.pmpa` files with any
-archiver; [[Benchmarks]] measures it.
+Measured on 12/11/2026 with 7-Zip 25.01 on Linux (`-m0=PMPA
+-m1=LZMA2:d=64m -mmt=8`), every file extracted and compared:
+
+| set | files | 7-Zip + PMPA | 7-Zip `-mx9` alone | `pmpa` alone |
+|---|---|---|---|---|
+| corpus: every MPEG audio file | 24 | **82.83%**, 19.7 / 6.7 s | 95.72% | 82.81% |
+| MP3 with a cover (the first MB of each) | 55 | **79.60%**, 17.2 / 7.4 s | 95.01% | 79.60% |
+| MP2 and MP1 from samples.ffmpeg.org | 56 | **69.19%**, 14.7 / 7.7 s | 87.35% | 71.66% |
+
+The method ID `03 7F 20` is 7-Zip's experimental slot, in the family's
+share for PMPA (`03 7F 2x`); 1.0.0 brings an ID of PMPA's own, and archives
+written with this one keep opening.
+
+One thing found building it: in a solid block, a file cut short ends in
+part of a frame whose header gives a length running into the next file;
+the filter at first let that frame swallow the next file's ID3v2 tag, and
+its cover went to LZMA2 as bytes (84.74% instead of 79.60% on the 55
+covers). A frame is now taken only when another header, a tag or the end
+of the input follows it.
+
+## The C library
+
+`pmpa.h`: `pmpa_compress` / `pmpa_decompress` (one file in memory to a
+`.pmpa`, the command's format, and back), `pmpa_filter_encode` /
+`pmpa_filter_decode` (the filter over a stream, through read and write
+callbacks), `pmpa_free`, `pmpa_version`. Every function may be called from
+several threads at once, and returns an error code, never an exception;
+`PMPA_E_VERSION` says a newer PMPA wrote the input.
+
+```c
+void *out; size_t out_size;
+if (pmpa_compress(mp3, mp3_size, &out, &out_size, 4) == PMPA_OK) {
+  /* out holds a .pmpa */
+  pmpa_free(out);
+}
+```
+
+The whole interface, the filter's stream and the plugin's details:
+[doc/LIBRARY.md](https://github.com/YadeWira/PMPA/blob/main/doc/LIBRARY.md).

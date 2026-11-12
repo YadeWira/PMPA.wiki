@@ -5,6 +5,19 @@ formats are not frozen yet: a release may write a new stream version, which
 older releases refuse cleanly; they freeze in a 0.9.x
 ([doc/STABILITY.md](https://github.com/YadeWira/PMPA/blob/main/doc/STABILITY.md)).
 
+## [0.5.0](https://github.com/YadeWira/PMPA/releases/tag/v0.5.0) (12/11/2026)
+
+- **libpmpa**: a C library (`pmpa.h`: one file in memory to a `.pmpa` and
+  back, and a filter over any stream) that is, in the same file, a **7-Zip
+  and 7-Zip-zstd plugin**, method `PMPA` (`03 7F 20`, the family's
+  experimental share): `7z a -m0=PMPA -m1=LZMA2 music.7z music/`. The
+  filter takes the runs of MPEG audio frames in a solid block, with their
+  tags; on the three benchmark sets 82.83%, 79.60% and 69.19%, where 7-Zip
+  alone makes 95.72%, 95.01% and 87.35% ([[Library and 7-Zip|Library-and-7-Zip]]).
+- Each release now has `pmpa-VERSION-lib-PLATFORM` beside the command.
+  Checked on Windows XP (32-bit 7-Zip), 7 and 10 (32 and 64-bit 7-Zip).
+- The formats are unchanged: stream version 9, as 0.4.0.
+
 ## [0.4.0](https://github.com/YadeWira/PMPA/releases/tag/v0.4.0) (12/11/2026)
 
 - The album covers go through PJA 0.9.8 (was 0.6.3), vendored unmodified:

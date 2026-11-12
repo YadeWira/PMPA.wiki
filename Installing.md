@@ -13,6 +13,10 @@ platform:
 | Windows x64 | `pmpa-VERSION-windows-x64.zip` | Windows 7 and later |
 | Windows x86 (32-bit) | `pmpa-VERSION-windows-x86.zip` | Windows XP and later, any i686 processor |
 
+Since 0.5.0 each platform also has `pmpa-VERSION-lib-PLATFORM`: libpmpa
+(`pmpa.so`, `pmpa.dll`, `pmpa.dylib`), its header and `LIBRARY.md`, which
+is also the 7-Zip plugin ([[Library and 7-Zip|Library-and-7-Zip]]).
+
 Each archive holds `pmpa` (`pmpa.exe` on Windows), the README, the license,
 NOTICE and the command's manual (`CLI.md`). Unpack it and put `pmpa`
 somewhere on your `PATH`; there is nothing else to install. Then

@@ -33,10 +33,11 @@ PMPA belongs to a family of recompressors that share that rule.
 | [PPA](https://github.com/YadeWira/PPA) | the PNG family (PNG, APNG, MNG, JNG) | [packPNG](https://github.com/YadeWira/packPNG) |
 | [PAIA](https://github.com/YadeWira/PAIA) | animated images (GIF, WebP, FLI/FLC, ANI, ...) | (new) |
 | [POA](https://github.com/YadeWira/POA) | Ogg (Vorbis, Opus, FLAC, Speex, Theora) | (new) |
+| [PDA](https://github.com/YadeWira/PDA) | documents (PDF, Office, OpenDocument, EPUB, CHM, ...) | (new) |
 | [PJA](https://github.com/YadeWira/PJA) | JPEG, JPEG-LS and JPEG 2000 | [packJPG](https://github.com/YadeWira/packJPG) |
 | **PMPA** | MPEG audio (MP1, MP2, MP3) | [packMP3](https://github.com/YadeWira/packMP3), [packMP2](https://github.com/YadeWira/packMP2) |
 
-**Latest release: [0.4.0](https://github.com/YadeWira/PMPA/releases/tag/v0.4.0)**, for Linux
+**Latest release: [0.5.0](https://github.com/YadeWira/PMPA/releases/tag/v0.5.0)**, for Linux
 (x86-64, x86, arm64), macOS (Apple silicon) and Windows (x64, and x86 from
 XP on): [[Installing]]. It is slower than packMP3 (see [[Benchmarks]]).
 
@@ -48,7 +49,8 @@ XP on): [[Installing]]. It is slower than packMP3 (see [[Benchmarks]]).
 - [[Benchmarks]]: size and speed against packMP3, packMP2 and archivers, and how it was measured
 - [[Safety and robustness|Safety-and-robustness]]: damage, fuzzing, full disks, links and kills, against packMP3 and packMP2
 - [[Reporting bugs|Reporting-bugs]]: `pmpa report`, and what it does not send
-- [[The zpaq-std plugin|The-zpaq-std-plugin]] and [[Library and 7-Zip|Library-and-7-Zip]]: not there yet
+- [[Library and 7-Zip|Library-and-7-Zip]]: libpmpa and the 7-Zip plugin (since 0.5.0)
+- [[The zpaq-std plugin|The-zpaq-std-plugin]]: not there yet
 - [[Platforms]]: what is built and tested where
 - [[Building]]: from source, and running the tests
 - [[Source layout|Source-layout]] and [[FreePascal pitfalls|FreePascal-pitfalls]]: for contributors
