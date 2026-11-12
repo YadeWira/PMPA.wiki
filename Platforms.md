@@ -11,7 +11,8 @@
 
 On every platform CI builds the command (its C part with that platform's
 compiler: clang, or MinGW-w64 gcc on Windows x86), runs every layer's
-tests, checks that the C and the Pascal write the same streams, takes every
+tests, checks that the C and the Pascal write the same streams, runs `pmpa
+selftest` (the samples inside the binary, on every SIMD path), takes every
 sample of the repository through `pmpa a` and `pmpa x`, and compares the
 SHA-256 of the `.pmpa` files across all six (`.github/test.sh`): a `.pmpa`
 made on one decodes on any other. The x86-64 builds use the mixer's SSE4.1

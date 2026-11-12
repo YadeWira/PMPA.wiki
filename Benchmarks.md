@@ -38,9 +38,20 @@ MP3 the gain is smaller.
 53 Layer II streams from [samples.ffmpeg.org](https://samples.ffmpeg.org)
 (42.9 MB), against [packMP2](https://github.com/YadeWira/packMP2) 0.8:
 
-| | packMP2 0.8, zstd 9 | packMP2 0.8, zpaq 5 | PMPA 0.2.0 |
-|---|---|---|---|
-| size | 87.07% | 76.95% (one file not taken) | **72.17%** |
+| | packMP2 0.8, zpaq 5 | PMPA 0.2.0 |
+|---|---|---|
+| size, a file that does not come back counted at its own size | 95.39% | **72.17%** |
+| files given back byte for byte | 18 of 53 | **53 of 53** |
+| size of what it wrote, whether it comes back or not | 76.83% (one file refused) | |
+
+Corrected on 11/11/2026: the first version of this page gave packMP2
+76.95% (zpaq 5) and 87.07% (zstd 9) and said every file had been compared.
+They had not: packMP2 0.8's `u` / `c -O --zpaq 5` / `d` / `p` gives back
+only 18 of the 53 byte for byte (34 differ, most short of their last 66 to
+672 bytes, every step exiting 0; one is refused), and its own `x --verify`
+reports the mismatch. Measured again with the round trip checked
+(`/mnt/IA_LAB/agentes/pmpa/pm2re/`); the zstd figure was not measured
+again.
 
 And the corpus's own 13 Layer II files (7.2 MB): PMPA 78.40%.
 
@@ -66,6 +77,51 @@ is coded in bands of 2 MiB, at once on several threads (the cut costs
 0.05 points). On the 56 Layer I and II streams from samples.ffmpeg.org, 8
 threads: compress 8.5 s, extract 4.5 s. The machine had other work
 running: the times are rough.
+
+## Speed against packMP3 and packMP2 (11/11/2026)
+
+The Layer III set (11 files, 24.2 MB) and the Layer II set (53 files, 42.9
+MB) above, one file at a time on one thread, then 8 at once (`pmpa -th 8`;
+packMP3 and packMP2 as 8 processes, `xargs -P 8`); PMPA's build of 0.3.0's
+work (`074217f` and the new command), wall time, with other work running
+on the machine:
+
+| | packMP3 3.0f, Layer III | PMPA, Layer III | packMP2 0.8 (zpaq 5), Layer II | PMPA, Layer II |
+|---|---|---|---|---|
+| compress, 1 thread | **8.5 s** | 44.0 s | 156.7 s | **76.9 s** |
+| decompress, 1 thread | **9.6 s** | 19.3 s | 157.0 s | **40.9 s** |
+| compress, 8 at once | **2.5 s** | 8.3 s | 29.7 s | **10.0 s** |
+| decompress, 8 at once | **2.8 s** | 3.6 s | 31.1 s | **5.1 s** |
+
+packMP2 was timed as `packmp2 u` then `packmp2 c --zpaq 5` (without `-O`),
+and back as `packmp2 d` then `packmp2 p`. In this run that chain gave 52
+of the 53 files back, but only 18 of them byte for byte (the run of 8 at
+once; 8 of the files checked again gave the same count on one thread and on
+8): its times are those of the work, not of a lossless round trip (see the
+Layer II section above).
+PMPA's files all came back byte for byte. Script and raw times:
+`/mnt/IA_LAB/agentes/pmpa/speed/` on the machine where it was measured.
+
+## Against archivers (11/11/2026)
+
+PMPA has no archiver plugin yet, so it is the command, one `.pmpa` a file,
+and the same `.pmpa` files then put in one 7-Zip archive, against the
+archivers alone: 7-Zip 25.01 `a -mx9 -mmt8`, zpaq-std 2.7.2 `a -m5 -t8`
+and `-m1`, and `tar | zstd -19 -T8` (zstd 1.5.7). One archive per set;
+every file extracted and compared with the original. Size, then the time
+to write / extract:
+
+| set | PMPA | PMPA, then 7-Zip | 7-Zip | zpaq-std -m5 | zpaq-std -m1 | tar + zstd -19 |
+|---|---|---|---|---|---|---|
+| corpus: every MPEG audio file (24, 31.4 MB) | **82.81%**, 10.1 / 4.6 s | 82.82%, 12.1 / 4.7 s | 95.72%, 2.9 / 0.9 s | 93.55%, 136.7 / 140.9 s | 97.90%, 0.6 / 0.4 s | 95.44%, 6.7 / 0.0 s |
+| MP3 with a cover (55, 56.9 MB) | **79.60%**, 15.3 / 5.8 s | 79.61%, 18.6 / 5.9 s | 95.01%, 5.8 / 1.4 s | 93.30%, 255.6 / 270.6 s | 96.14%, 0.7 / 0.5 s | 94.70%, 8.5 / 0.1 s |
+| MP2 and MP1 from samples.ffmpeg.org (56, 43.9 MB) | 71.66%, 10.6 / 5.4 s | **68.23%**, 12.9 / 5.5 s | 87.35%, 5.1 / 1.3 s | 83.60%, 188.8 / 191.4 s | 94.12%, 0.4 / 0.2 s | 89.58%, 8.3 / 0.1 s |
+
+The archivers save 2 to 16% of MPEG audio, PMPA 17 to 28%. 7-Zip after
+PMPA gains nothing on the MP3 sets and 3.4 points on the MP2 one.
+zpaq-std's `-m5` comes closest, and is the slowest by far. When PMPA has
+its 7-Zip codec and zpaq-std plugin ([[Library and 7-Zip|Library-and-7-Zip]],
+[[The zpaq-std plugin|The-zpaq-std-plugin]]) they are measured here.
 
 ## How it was measured
 

@@ -19,19 +19,24 @@ Nothing is written under an output's name unless it verified: `a`
 decompresses its own result and compares it with the input first, and `x`
 checks the size and the BLAKE3 hash the `.pmpa` carries.
 
+What a published release wrote is read by every later one; the formats
+freeze in a 0.9.x
+([doc/STABILITY.md](https://github.com/YadeWira/PMPA/blob/main/doc/STABILITY.md)).
+
 ## The family
 
 PMPA belongs to a family of recompressors that share that rule.
 
 | Sibling | Formats | Successor of |
 |---|---|---|
-| **PMPA** | MPEG audio (MP1, MP2, MP3) | [packMP3](https://github.com/YadeWira/packMP3), [packMP2](https://github.com/YadeWira/packMP2) |
 | [PRA](https://github.com/YadeWira/PRA) | raster images (PNM, BMP, TIFF, PSD, HDR, ...) | [packPNM](https://github.com/packjpg/packPNM) |
 | [PPA](https://github.com/YadeWira/PPA) | the PNG family (PNG, APNG, MNG, JNG) | [packPNG](https://github.com/YadeWira/packPNG) |
 | [PAIA](https://github.com/YadeWira/PAIA) | animated images (GIF, WebP, FLI/FLC, ANI, ...) | (new) |
-| [PJA](https://github.com/YadeWira/PJA) | JPEG and JPEG-LS | [packJPG](https://github.com/YadeWira/packJPG) |
+| [POA](https://github.com/YadeWira/POA) | Ogg (Vorbis, Opus, FLAC, Speex, Theora) | (new) |
+| [PJA](https://github.com/YadeWira/PJA) | JPEG, JPEG-LS and JPEG 2000 | [packJPG](https://github.com/YadeWira/packJPG) |
+| **PMPA** | MPEG audio (MP1, MP2, MP3) | [packMP3](https://github.com/YadeWira/packMP3), [packMP2](https://github.com/YadeWira/packMP2) |
 
-**Latest release: [0.2.0](https://github.com/YadeWira/PMPA/releases/tag/v0.2.0)**, for Linux
+**Latest release: [0.3.0](https://github.com/YadeWira/PMPA/releases/tag/v0.3.0)**, for Linux
 (x86-64, x86, arm64), macOS (Apple silicon) and Windows (x64, and x86 from
 XP on): [[Installing]]. It is slower than packMP3 (see [[Benchmarks]]).
 
@@ -40,19 +45,25 @@ XP on): [[Installing]]. It is slower than packMP3 (see [[Benchmarks]]).
 - [[Installing]]: the release binaries for each platform, and checking them
 - [[Using pmpa|Using-pmpa]]: commands, switches, examples
 - [[What PMPA handles|What-PMPA-handles]]: which files, and what goes as bytes
-- [[Benchmarks]]: size and speed against packMP3 and packMP2, and how it was measured
+- [[Benchmarks]]: size and speed against packMP3, packMP2 and archivers, and how it was measured
+- [[Safety and robustness|Safety-and-robustness]]: damage, fuzzing, full disks, links and kills, against packMP3 and packMP2
+- [[Reporting bugs|Reporting-bugs]]: `pmpa report`, and what it does not send
+- [[The zpaq-std plugin|The-zpaq-std-plugin]] and [[Library and 7-Zip|Library-and-7-Zip]]: not there yet
+- [[Platforms]]: what is built and tested where
 - [[Building]]: from source, and running the tests
 - [[Source layout|Source-layout]] and [[FreePascal pitfalls|FreePascal-pitfalls]]: for contributors
-- [[Platforms]]: what is built and tested where
 - [[How it works|How-it-works]]: a short tour, with links to the full notes
 - [[Releases]]: what each version changed
+- [[FAQ]]
 
 The repository's own documents go deeper:
 [CLI.md](https://github.com/YadeWira/PMPA/blob/main/doc/CLI.md) (the
 command), [CODEC.md](https://github.com/YadeWira/PMPA/blob/main/doc/CODEC.md)
 (the codec, everything measured and tried),
 [FORMAT.md](https://github.com/YadeWira/PMPA/blob/main/doc/FORMAT.md) (the
-`.pmpa` file) and
+`.pmpa` file),
+[STABILITY.md](https://github.com/YadeWira/PMPA/blob/main/doc/STABILITY.md)
+(what does not change) and
 [POLICY.md](https://github.com/YadeWira/PMPA/blob/main/doc/POLICY.md).
 
 Its container, arithmetic coder, BLAKE3 and context-mixing pieces come

@@ -1,8 +1,28 @@
 # Releases
 
-Until 1.0.0 the formats (the `.pmpa` and its stream) may change from one
-release to the next: keep the originals, or the release that made a
-`.pmpa`. From 1.0.0 on, what is published is read for ever.
+What a published release wrote is read by every release after it. The
+formats are not frozen yet: a release may write a new stream version, which
+older releases refuse cleanly; they freeze in a 0.9.x
+([doc/STABILITY.md](https://github.com/YadeWira/PMPA/blob/main/doc/STABILITY.md)).
+
+## [0.3.0](https://github.com/YadeWira/PMPA/releases/tag/v0.3.0) (11/11/2026)
+
+- The family's command (PJA's): `t`, `info`, `report` (no audio, no tag
+  contents, a link that opens the issue), `bench`, `selftest` (samples
+  inside the binary, on every SIMD path), a detailed `--version`;
+  `--stats`, `--json`, `--cpu`, `--no-verify`; exit code 3 for a bug.
+- Durable writes: each output reaches the disk before it takes its name,
+  its folder after; Ctrl-C and other signals delete what is being written;
+  what a killed run leaves is named by the next one (`--clean-temps`); the
+  writes go on a thread of their own (`--no-sync` to skip the flush).
+- The covers' PJA updated to 0.6.3 (a damaged cover no longer takes
+  minutes).
+- The formats are unchanged (stream version 8): the same `.pmpa` files as
+  0.2.0, which reads them, as 0.3.0 reads 0.1.0's and 0.2.0's.
+- New pages: [[Safety and robustness|Safety-and-robustness]],
+  [[Reporting bugs|Reporting-bugs]], [[FAQ]]; `doc/STABILITY.md`.
+- packMP2's figures corrected: checked, it gives back only 18 of the 53
+  Layer II streams byte for byte ([[Benchmarks]]).
 
 ## [0.2.0](https://github.com/YadeWira/PMPA/releases/tag/v0.2.0) (02/11/2026)
 
@@ -29,7 +49,7 @@ frames cut short), back byte for byte.
   modelled, `part2_3_length` derived; 84.12% on a public corpus's MP3
   files, where packMP3 3.0f makes 84.36%.
 - Layer I and II: the allocation, scale factors and samples modelled;
-  72.17% on 53 real MP2 streams, where packMP2 0.8 makes 76.95% at best.
+  72.17% on 53 real MP2 streams, where packMP2 0.8 makes 95.39% (it gives back only 18 of them byte for byte; corrected 11/11/2026: this said 76.95%, unchecked).
 - Bands of 2 MiB coded and decoded on several threads; the models' hot
   loops in C, the same streams as the Pascal.
 - Six platforms: Linux x86-64, x86 and arm64, macOS arm64, Windows x64 and

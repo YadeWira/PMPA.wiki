@@ -6,13 +6,17 @@ the tests' source guards).
 ```sh
 git clone https://github.com/YadeWira/PMPA.git
 cd PMPA
-CC=clang pas/build_c.sh build/c                                               # the C part
-fpc -O3 -dPMPA_FAST -Fupas -Fipas -Fobuild/c -FUbuild -opmpa pas/pmpacli.pas   # the command
-./run_tests.sh                                                                 # every test
+CC=clang pas/build_c.sh build/c          # the C part: PMPA's and the vendored PJA's
+fpc -O3 -dPMPA_FAST -dPJA_FAST -Fupas -Fipas -Fuvendor/pja/pas -Fivendor/pja/pas \
+    -Fobuild/c -FUbuild -opmpa pas/pmpacli.pas                       # the command
+./run_tests.sh                                                       # every test
 ```
 
-The C part is the hot loop of Layer III's model (`pas/pmpal3c.c`): it
-calls no library, so `build_c.sh` works the same with a cross compiler
+`PMPA_COMMIT=$(git rev-parse --short HEAD)` before `fpc` puts the commit in
+`pmpa --version` and `pmpa report` (the test scripts do it).
+
+The C part is the models' hot loops (`pas/pmpal3c.c`), and the covers'
+JPEG model of the vendored PJA 0.6.3 (`vendor/pja`): it calls no library, so `build_c.sh` works the same with a cross compiler
 (`CC=x86_64-w64-mingw32-gcc`, `CC=i686-w64-mingw32-gcc`, `CC="clang -m32"`).
 It writes the same streams as the Pascal it stands for: `PMPA_NOC=1` takes
 the Pascal path, and the suite and CI compare the two on every platform.
@@ -37,8 +41,14 @@ cases (one that runs none is not green):
   still read, damaged streams, verifying on a second thread, and the C,
   the assembly and the fast build writing the same streams as the Pascal;
 - the `.pmpa` file: every format error, in the writer and the reader;
-- safe output writing, and the command from the outside (round trips,
-  existing outputs, links, damage, threads: 20 runs with 8 threads).
+- safe output writing: links, temporaries, leftovers of a killed run;
+- that `pas/pmpaselftest.inc` (the samples inside the binary) is what the
+  codec writes today (`pas/tests/gen_selftest.pas` writes it again);
+- the command from the outside (`pas/tests/cli.sh`, 114 cells): round
+  trips, existing outputs, links, damage, threads (20 runs with 8
+  threads), the signals and the disk flushes held at their `fsync` with
+  `strace`, `t`, `info`, `report` and its privacy, `bench`, `selftest`,
+  `--cpu`, `--stats`, `--json`, and the exit code 3 of a bug.
 
 The samples in `tests/` are all synthetic, made by
 [`scripts/mksamples.py`](https://github.com/YadeWira/PMPA/blob/main/scripts/mksamples.py)

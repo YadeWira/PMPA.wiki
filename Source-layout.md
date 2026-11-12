@@ -13,8 +13,13 @@
 | `pas/pmpablake3.pas` | BLAKE3, checked against the official implementation (from PJA) |
 | `pas/pmpaformat.pas`, `pas/pmpalimits.pas` | the `.pmpa` file: header, size, hash, extension |
 | `pas/pmpapack.pas` | codec and format together, in the order that makes it safe |
-| `pas/pmpafs.pas` | writing the output: no links followed, no half-written files, nothing unverified under its name |
-| `pas/pmpacli.pas` | the `pmpa` command |
-| `pas/tests/` | the tests, and tools: `scan_mpeg` (how a file is cut), `bitcosts` (where the stream's bits go, built with `-dPMPA_COSTS`) |
+| `pas/pmpafs.pas` | writing the output: no links followed, a temporary that takes its name once whole and on the disk, the signals that delete what is being written, the leftovers of a killed run (from PJA) |
+| `pas/pmpacli.pas` | the `pmpa` command (from PJA): the files on the threads, the committer that writes beside the work |
+| `pas/pmpathread.pas`, `pas/pmpastage.pas`, `pas/pmpacpu.pas` | threads joined without a nap, where a file's time goes (`--stats`), the processors (from PJA) |
+| `pas/pmpainfo.pas`, `pas/pmpainfompeg.pas`, `pas/pmpainfopmpa.pas` | `info`, `report` and `--json`: a description as a tree, its providers for MPEG audio and for the `.pmpa` |
+| `pas/pmpasysinfo.pas`, `pas/pmpareport.pas`, `pas/pmpabench.pas`, `pas/pmpaselftest.pas`, `pas/pmpaselftest.inc` | `--version` and `--cpu`, `report`, `bench`, `selftest` and its samples (from PJA) |
+| `pas/pmpaid3.pas` | the JPEG pictures of ID3v2 tags, and how their bytes are in the file |
+| `vendor/pja/` | PJA 0.6.3, unmodified: the covers' JPEG codec |
+| `pas/tests/` | the tests (`cli.sh` the command from the outside), and tools: `gen_selftest` (writes `pmpaselftest.inc`), `scan_mpeg` (how a file is cut), `bitcosts` (where the stream's bits go, built with `-dPMPA_COSTS`) |
 | `scripts/` | `mksamples.py` (the test samples), `measure.sh` (how the numbers are measured), `fpc-i386.sh` (the 32-bit compiler CI uses) |
-| `doc/` | `CODEC.md` (how the codec works, what was measured and tried), `FORMAT.md`, `POLICY.md`, `CLI.md` |
+| `doc/` | `CODEC.md` (how the codec works, what was measured and tried), `FORMAT.md`, `STABILITY.md`, `POLICY.md`, `CLI.md` |

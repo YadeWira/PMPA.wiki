@@ -15,7 +15,15 @@ platform:
 
 Each archive holds `pmpa` (`pmpa.exe` on Windows), the README, the license,
 NOTICE and the command's manual (`CLI.md`). Unpack it and put `pmpa`
-somewhere on your `PATH`; there is nothing else to install.
+somewhere on your `PATH`; there is nothing else to install. Then
+
+```sh
+pmpa selftest
+```
+
+compresses and extracts the samples built into the binary on every SIMD
+path your processor has: it should end with `checks passed`. If not,
+that is a bug: [[Reporting bugs|Reporting-bugs]].
 
 ## Checking the download
 
