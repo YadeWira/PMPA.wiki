@@ -19,7 +19,7 @@
 | `pas/pmpainfo.pas`, `pas/pmpainfompeg.pas`, `pas/pmpainfopmpa.pas` | `info`, `report` and `--json`: a description as a tree, its providers for MPEG audio and for the `.pmpa` |
 | `pas/pmpasysinfo.pas`, `pas/pmpareport.pas`, `pas/pmpabench.pas`, `pas/pmpaselftest.pas`, `pas/pmpaselftest.inc` | `--version` and `--cpu`, `report`, `bench`, `selftest` and its samples (from PJA) |
 | `pas/pmpaid3.pas` | the JPEG pictures of ID3v2 tags, and how their bytes are in the file |
-| `vendor/pja/` | PJA 0.6.3, unmodified: the covers' JPEG codec |
+| `vendor/pja/` | PJA 0.9.8, unmodified: the covers' JPEG codec (its JPEG 2000 units come along, unused) |
 | `pas/tests/` | the tests (`cli.sh` the command from the outside), and tools: `gen_selftest` (writes `pmpaselftest.inc`), `scan_mpeg` (how a file is cut), `bitcosts` (where the stream's bits go, built with `-dPMPA_COSTS`) |
 | `scripts/` | `mksamples.py` (the test samples), `measure.sh` (how the numbers are measured), `fpc-i386.sh` (the 32-bit compiler CI uses) |
 | `doc/` | `CODEC.md` (how the codec works, what was measured and tried), `FORMAT.md`, `STABILITY.md`, `POLICY.md`, `CLI.md` |

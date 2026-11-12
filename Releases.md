@@ -5,6 +5,18 @@ formats are not frozen yet: a release may write a new stream version, which
 older releases refuse cleanly; they freeze in a 0.9.x
 ([doc/STABILITY.md](https://github.com/YadeWira/PMPA/blob/main/doc/STABILITY.md)).
 
+## [0.4.0](https://github.com/YadeWira/PMPA/releases/tag/v0.4.0) (12/11/2026)
+
+- The album covers go through PJA 0.9.8 (was 0.6.3), vendored unmodified:
+  its fixes since 0.6.3, and `--cpu` now reaches the covers' model too
+  (`plain`, `sse41`, `avx2`; every path the same bytes).
+- Stream version 9: version 8's layout, but PJA 0.9.8 may write a picture's
+  stream 0.6.3 cannot read (a JPEG cut short: 25,939 -> 23,410 B on the test
+  sample), so 0.3.x refuses a version 9 `.pmpa` cleanly as a later version.
+  On the 55 real covers of the benchmark set the bytes are the same as
+  0.3.x's (79.60%). Versions 7 and 8 (0.1.0 to 0.3.1) are read as before:
+  `pmpa selftest` extracts a version 8 `.pmpa` 0.3.x wrote.
+
 ## [0.3.1](https://github.com/YadeWira/PMPA/releases/tag/v0.3.1) (12/11/2026)
 
 - `x --keep-corrupt` now keeps an output whose size is not the one the

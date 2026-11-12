@@ -36,7 +36,7 @@ PMPA belongs to a family of recompressors that share that rule.
 | [PJA](https://github.com/YadeWira/PJA) | JPEG, JPEG-LS and JPEG 2000 | [packJPG](https://github.com/YadeWira/packJPG) |
 | **PMPA** | MPEG audio (MP1, MP2, MP3) | [packMP3](https://github.com/YadeWira/packMP3), [packMP2](https://github.com/YadeWira/packMP2) |
 
-**Latest release: [0.3.1](https://github.com/YadeWira/PMPA/releases/tag/v0.3.1)**, for Linux
+**Latest release: [0.4.0](https://github.com/YadeWira/PMPA/releases/tag/v0.4.0)**, for Linux
 (x86-64, x86, arm64), macOS (Apple silicon) and Windows (x64, and x86 from
 XP on): [[Installing]]. It is slower than packMP3 (see [[Benchmarks]]).
 

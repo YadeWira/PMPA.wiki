@@ -48,7 +48,7 @@ does it for a program): `pmpa a music\*.mp3` works there too.
 | `-q`, `--quiet` | only errors |
 | `--stats` | `a`, `x`, `t`: where each file's time went, its threads and bands, and a line for the run |
 | `--json` | `a`, `x`, `t`, `info`, `list`: one JSON object a line for each file, then a summary |
-| `--cpu=PATH` | the SIMD path: `plain` or `sse41` (both write the same bytes) |
+| `--cpu=PATH` | the SIMD path: `plain`, `sse41` or `avx2` (every one writes the same bytes; avx2 reaches the covers' model) |
 | `--` | everything after it is a file, even if it starts with a dash |
 
 Values go with `=` or a space: `-th 4` or `--threads=4`, never `-th4`.
