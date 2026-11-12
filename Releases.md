@@ -5,6 +5,16 @@ formats are not frozen yet: a release may write a new stream version, which
 older releases refuse cleanly; they freeze in a 0.9.x
 ([doc/STABILITY.md](https://github.com/YadeWira/PMPA/blob/main/doc/STABILITY.md)).
 
+## [0.5.1](https://github.com/YadeWira/PMPA/releases/tag/v0.5.1) (12/11/2026)
+
+- The covers through PJA 0.9.9 (its BLAKE3 now B3's pBLAKE3, the same
+  hash): the very `.pmpa` files 0.5.0 wrote, on the 55 real covers and the
+  samples of `tests/`. Still stream version 9.
+- The second decode a damaged declared size needs (0.3.1, for
+  `x --keep-corrupt`) is now done for `x --keep-corrupt` alone: `t`,
+  `info` and libpmpa refuse such a file at once, as before, and
+  `pmpa_decompress` no longer takes memory for it (PJA found the cost).
+
 ## [0.5.0](https://github.com/YadeWira/PMPA/releases/tag/v0.5.0) (12/11/2026)
 
 - **libpmpa**: a C library (`pmpa.h`: one file in memory to a `.pmpa` and
