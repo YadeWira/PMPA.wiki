@@ -5,6 +5,17 @@ formats are not frozen yet: a release may write a new stream version, which
 older releases refuse cleanly; they freeze in a 0.9.x
 ([doc/STABILITY.md](https://github.com/YadeWira/PMPA/blob/main/doc/STABILITY.md)).
 
+## [0.5.2](https://github.com/YadeWira/PMPA/releases/tag/v0.5.2) (11/12/2026)
+
+- An output that is its own input is refused, even with `-f`:
+  `pmpa a -f x.mp3 -o x.mp3` replaced the MP3 with its `.pmpa`, exit 0. Now
+  `is the input itself`, exit 1; on Unix also a name that leads to the
+  input through a link. PJA found it in its own command; checked on Windows
+  too, with the same name in other case.
+- The family tables by the family's template: the eight siblings, then the
+  cousins.
+- The formats are unchanged: stream version 9.
+
 ## [0.5.1](https://github.com/YadeWira/PMPA/releases/tag/v0.5.1) (12/11/2026)
 
 - The covers through PJA 0.9.9 (its BLAKE3 now B3's pBLAKE3, the same
