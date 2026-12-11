@@ -31,14 +31,18 @@ tag after), recompresses each one that comes back byte for byte, and
 passes every other byte on to LZMA2 or zstd. **Extracting needs the plugin
 too.**
 
-Measured on 12/11/2026 with 7-Zip 25.01 on Linux (`-m0=PMPA
--m1=LZMA2:d=64m -mmt=8`), every file extracted and compared:
+Measured with 7-Zip 25.01 on Linux (`-m0=PMPA -m1=LZMA2:d=64m -mmt=8`),
+every file extracted and compared; PMPA 0.6.0 on 11/12/2026 (0.5.0 on
+12/11/2026 in brackets):
 
 | set | files | 7-Zip + PMPA | 7-Zip `-mx9` alone | `pmpa` alone |
 |---|---|---|---|---|
-| corpus: every MPEG audio file | 24 | **82.83%**, 19.7 / 6.7 s | 95.72% | 82.81% |
-| MP3 with a cover (the first MB of each) | 55 | **79.60%**, 17.2 / 7.4 s | 95.01% | 79.60% |
-| MP2 and MP1 from samples.ffmpeg.org | 56 | **69.19%**, 14.7 / 7.7 s | 87.35% | 71.66% |
+| corpus: every MPEG audio file | 24 | **80.49%** (82.83%) | 95.72% | 80.46% |
+| MP3 with a cover (the first MB of each) | 55 | **76.61%** (79.60%) | 95.01% | 76.61% |
+| MP2 and MP1 from samples.ffmpeg.org | 56 | **69.19%** (69.19%) | 87.35% | 71.66% |
+
+The filter runs on one thread per solid block: 0.5.0 took 19.7 / 6.7 s on
+the corpus, and 0.6.0's Layer III model is about 1.5 times as slow.
 
 The method ID `03 7F 20` is 7-Zip's experimental slot, in the family's
 share for PMPA (`03 7F 2x`); 1.0.0 brings an ID of PMPA's own, and archives

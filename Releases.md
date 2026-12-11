@@ -5,6 +5,22 @@ formats are not frozen yet: a release may write a new stream version, which
 older releases refuse cleanly; they freeze in a 0.9.x
 ([doc/STABILITY.md](https://github.com/YadeWira/PMPA/blob/main/doc/STABILITY.md)).
 
+## [0.6.0](https://github.com/YadeWira/PMPA/releases/tag/v0.6.0) (11/12/2026)
+
+- **Stream version 10**: Layer III's values come before what the side
+  information says about them (the extent of the values first, then each
+  line; `big_values`, the quads, the regions and the tables after, almost
+  free), by a new model in C with direct contexts. On the Layer III set
+  84.12% -> **81.11%**, on 55 MP3 with covers 79.60% -> **76.63%**, on the
+  corpus 82.81% -> **80.49%**; smaller than balrogg 1.7.4 `-20` (81.63% and
+  81.98%), which came first to this idea ([[Benchmarks]]).
+- LAME's filler (its name, then one byte again and again, from any bit),
+  `main_data_begin` and the bytes that are not MPEG audio are modelled anew.
+- Slower: the Layer III set on one thread compresses in 70 s and extracts in
+  33 s (0.5.2: 45 s and 25 s). Layer I and II do not change.
+- What 0.1.0 to 0.5.2 wrote (versions 7, 8 and 9) is read as before;
+  `pmpa selftest` now also extracts a version 9 `.pmpa` 0.5.2 wrote.
+
 ## [0.5.2](https://github.com/YadeWira/PMPA/releases/tag/v0.5.2) (11/12/2026)
 
 - An output that is its own input is refused, even with `-f`:
