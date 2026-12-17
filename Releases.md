@@ -14,7 +14,7 @@ older releases refuse cleanly; they freeze in a 0.9.x
   done in SSE2. The Layer III set on one thread: 57.5 s -> 48.9 s to
   compress, 28.0 s -> 23.7 s to extract.
 - The price: 0.07 points on the Layer III set (81.11% -> 81.18%, still
-  below balrogg -20's 81.63%), 0.11 on MP3 with covers (76.63% -> 76.74%).
+  smaller than balrogg -20's 81.63%), 0.11 on MP3 with covers (76.63% -> 76.74%).
   Layer I and II do not change.
 - `.pmpa` files from 0.8.0 are version 11: older releases refuse them
   cleanly (`FutureVersion`). 0.8.0 reads every `.pmpa` 0.1.0 to 0.7.0
