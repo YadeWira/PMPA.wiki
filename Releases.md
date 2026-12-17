@@ -5,6 +5,25 @@ formats are not frozen yet: a release may write a new stream version, which
 older releases refuse cleanly; they freeze in a 0.9.x
 ([doc/STABILITY.md](https://github.com/YadeWira/PMPA/blob/main/doc/STABILITY.md)).
 
+## [0.7.0](https://github.com/YadeWira/PMPA/releases/tag/v0.7.0) (17/12/2026)
+
+- **The 7-Zip filter passes the bytes it does not take on uncut.** Up to
+  0.6.1 it cut them into records of 256 KiB with a short header between
+  them, so chained with PJA after PMPA, the JPEGs of a PDF reached PJA cut
+  in two and stayed as they were. Now a run of such bytes goes out in one
+  record of up to 64 MiB (record `02`). PJA 0.9.17 does the same, so the
+  order of the two plugins no longer matters: 13 MP3 and a PDF of 95 JPEG
+  (79.5 MB, found by maadjordan on encode.su) make 53.50 MB either way,
+  where it was 57.8 MB with PMPA first and 54.2 MB with PJA first.
+- A 7-Zip archive with such a record does not open with the 0.6 plugin
+  ("Unsupported Method", nothing wrong given back); 0.7.0 opens every
+  archive 0.5 and 0.6 wrote. An archive with no run of other bytes longer
+  than 256 KiB is the very one 0.6.1 writes.
+- The price: up to 64 MiB more memory in the filter, compressing and
+  extracting.
+- `pmpa` and its `.pmpa` files are unchanged: stream version 10, the same
+  bytes as 0.6.1.
+
 ## [0.6.1](https://github.com/YadeWira/PMPA/releases/tag/v0.6.1) (16/12/2026)
 
 - **A damaged version 10 `.pmpa` is refused at once.** In 0.6.0 a damaged

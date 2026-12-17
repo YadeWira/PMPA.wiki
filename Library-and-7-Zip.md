@@ -25,14 +25,14 @@ not there):
 **From 7-Zip's window:** in *Add to archive* (archive format `7z`), write
 `0=PMPA 1=LZMA2` in **Parameters**.
 
-**With PJA's plugin too, PJA goes first:** `-m0=PJA -m1=PMPA -m2=LZMA2`
-(`0=PJA 1=PMPA 2=LZMA2`). PMPA's filter passes other bytes on in records
-of 256 KiB with a short header between them, so after it the JPEGs reach
-PJA cut, and PJA leaves them as they are; MPEG frames are found again
-after PJA's records. On 13 MP3 and a PDF of 95 JPEG (79.5 MB): 54.2 MB
-with PJA first, 57.8 MB with PMPA first, 53.9 MB with each kind on its own
-(found by maadjordan on encode.su, measured by PJA). A filter that passes
-them on uncut is being worked out with PJA.
+**With PJA's plugin too:** `-m0=PMPA -m1=PJA -m2=LZMA2`
+(`0=PMPA 1=PJA 2=LZMA2`), or PJA first; since PMPA 0.7.0 and PJA 0.9.17
+the order does not matter, as each passes the bytes it does not take on
+in one record of up to 64 MiB, and the other finds its files uncut. On 13
+MP3 and a PDF of 95 JPEG (79.5 MB): 53.50 MB either way. Before, both cut
+those bytes into records of 256 KiB with a header between them: 57.8 MB
+with PMPA first, 54.2 MB with PJA first (found by maadjordan on encode.su,
+measured by PJA). With an older plugin on either side, put PJA first.
 
 PMPA goes first in the chain as a filter: it finds the runs of MPEG audio
 frames in the solid block (with the ID3v2 tag before each and the ID3v1
