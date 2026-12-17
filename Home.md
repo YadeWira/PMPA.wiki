@@ -43,7 +43,7 @@ comes back byte for byte, and nothing is written unless it verified.
 |---|---|---|
 | [PLZO](https://github.com/YadeWira/plzo) | LZO: a compressor (LZO1X) and a recompressor of LZO streams (lzop, kernels and initramfs, squashfs, ...) | a clean-room LZO, byte for byte with LZO 2.10; not a pack* successor |
 
-**Latest release: [0.6.0](https://github.com/YadeWira/PMPA/releases/tag/v0.6.0)**, for Linux
+**Latest release: [0.6.1](https://github.com/YadeWira/PMPA/releases/tag/v0.6.1)**, for Linux
 (x86-64, x86, arm64), macOS (Apple silicon) and Windows (x64, and x86 from
 XP on): [[Installing]]. It is slower than packMP3 (see [[Benchmarks]]).
 

@@ -5,6 +5,20 @@ formats are not frozen yet: a release may write a new stream version, which
 older releases refuse cleanly; they freeze in a 0.9.x
 ([doc/STABILITY.md](https://github.com/YadeWira/PMPA/blob/main/doc/STABILITY.md)).
 
+## [0.6.1](https://github.com/YadeWira/PMPA/releases/tag/v0.6.1) (16/12/2026)
+
+- **A damaged version 10 `.pmpa` is refused at once.** In 0.6.0 a damaged
+  stream could decode Huffman table 32 (there are 32, 0 to 31), and the
+  release build then read past its tables: one flipped bit in an 11 KB
+  `.pmpa` took 76 s and 4.5 GB of memory before it was refused. It never
+  gave a wrong file back. Only 0.6.0 has it; whoever extracts `.pmpa` files
+  from others should update.
+- About 4.5% faster on MP3: the Huffman bits are read and written several
+  at a time (the Layer III set on one thread: 69.3 s -> 66.1 s to compress,
+  31.9 s -> 30.5 s to extract).
+- The formats are unchanged: stream version 10, the very `.pmpa` files 0.6.0
+  writes.
+
 ## [0.6.0](https://github.com/YadeWira/PMPA/releases/tag/v0.6.0) (11/12/2026)
 
 - **Stream version 10**: Layer III's values come before what the side
