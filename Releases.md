@@ -5,6 +5,25 @@ formats are not frozen yet: a release may write a new stream version, which
 older releases refuse cleanly; they freeze in a 0.9.x
 ([doc/STABILITY.md](https://github.com/YadeWira/PMPA/blob/main/doc/STABILITY.md)).
 
+## [0.8.0](https://github.com/YadeWira/PMPA/releases/tag/v0.8.0) (17/12/2026)
+
+- **MP3 about 12% faster, both ways.** A new stream version, 11: Layer
+  III's values are modelled with 7 of version 10's 13 counters (the other
+  six were worth 0.11 points together), and the mantissa of a value of 16
+  and more by one counter, with no mixing. The mixer's dot product is also
+  done in SSE2. The Layer III set on one thread: 57.5 s -> 48.9 s to
+  compress, 28.0 s -> 23.7 s to extract.
+- The price: 0.07 points on the Layer III set (81.11% -> 81.18%, still
+  below balrogg -20's 81.63%), 0.11 on MP3 with covers (76.63% -> 76.74%).
+  Layer I and II do not change.
+- `.pmpa` files from 0.8.0 are version 11: older releases refuse them
+  cleanly (`FutureVersion`). 0.8.0 reads every `.pmpa` 0.1.0 to 0.7.0
+  wrote, and reads version 10 as fast as 0.7.0.
+- `pmpa info` on a file PMPA does not take answers with exit 0, as it
+  already did; now [CLI.md](https://github.com/YadeWira/PMPA/blob/main/doc/CLI.md)
+  says so, as the family's template asks.
+- Details: [doc/CODEC.md, version 11](https://github.com/YadeWira/PMPA/blob/main/doc/CODEC.md).
+
 ## [0.7.0](https://github.com/YadeWira/PMPA/releases/tag/v0.7.0) (17/12/2026)
 
 - **The 7-Zip filter passes the bytes it does not take on uncut.** Up to

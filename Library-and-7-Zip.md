@@ -41,13 +41,13 @@ passes every other byte on to LZMA2 or zstd. **Extracting needs the plugin
 too.**
 
 Measured with 7-Zip 25.01 on Linux (`-m0=PMPA -m1=LZMA2:d=64m -mmt=8`),
-every file extracted and compared; PMPA 0.6.0 on 11/12/2026 (0.5.0 on
-12/11/2026 in brackets):
+every file extracted and compared; PMPA 0.8.0 on 17/12/2026 (0.6.0 on
+11/12/2026 in brackets):
 
 | set | files | 7-Zip + PMPA | 7-Zip `-mx9` alone | `pmpa` alone |
 |---|---|---|---|---|
-| corpus: every MPEG audio file | 24 | **80.49%** (82.83%) | 95.72% | 80.46% |
-| MP3 with a cover (the first MB of each) | 55 | **76.61%** (79.60%) | 95.01% | 76.61% |
+| corpus: every MPEG audio file | 24 | **80.57%** (80.49%) | 95.72% | 80.54% |
+| MP3 with a cover (the first MB of each) | 55 | **76.75%** (76.61%) | 95.01% | 76.74% |
 | MP2 and MP1 from samples.ffmpeg.org | 56 | **69.19%** (69.19%) | 87.35% | 71.66% |
 
 The filter runs on one thread per solid block: 0.5.0 took 19.7 / 6.7 s on
