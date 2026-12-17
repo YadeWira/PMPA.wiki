@@ -19,6 +19,10 @@ older releases refuse cleanly; they freeze in a 0.9.x
 - `.pmpa` files from 0.8.0 are version 11: older releases refuse them
   cleanly (`FutureVersion`). 0.8.0 reads every `.pmpa` 0.1.0 to 0.7.0
   wrote, and reads version 10 as fast as 0.7.0.
+- The same in 7-Zip: the plugin's records are unchanged, but what it
+  writes inside them is version 11, so a `.7z` made with the 0.8.0 plugin
+  needs it (or a later one) to extract; it opens every archive 0.5 to 0.7
+  wrote.
 - `pmpa info` on a file PMPA does not take answers with exit 0, as it
   already did; now [CLI.md](https://github.com/YadeWira/PMPA/blob/main/doc/CLI.md)
   says so, as the family's template asks.
