@@ -74,6 +74,8 @@ all 80 byte for byte; packMP3 3.0f gave back 30 of them wrong with exit 0
 and "1 ok" (29 Layer II files short of their last 66 to 672 bytes, one
 Layer I file with other bytes); packMP2 0.8 gave back 36 of its 69 wrong,
 every step exiting 0. The [[Benchmarks]] page was corrected for it.
+Their later releases fixed it: on 17/12/2026 packMP3 3.0m and packMP2
+0.8.5 gave back every file of these sets they took byte for byte.
 
 ## What PMPA does not do
 

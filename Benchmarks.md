@@ -5,6 +5,54 @@ file. Measured on 01/11/2026 ([how](#how-it-was-measured)), every file
 compressed, extracted and compared with the original; a file a tool does
 not take counts at its own size.
 
+## 0.7.0 against the latest releases (17/12/2026)
+
+Each tool's latest release that day: [packMP3](https://github.com/YadeWira/packMP3)
+3.0m (`a`, covers recompressed; it now takes Layer I and II too),
+[packMP2](https://github.com/YadeWira/packMP2) 0.8.5 (`u`, then
+`c --zpaq 5`; `-O` made no difference), [balrogg](https://github.com/iczelia/balrogg)
+1.7.4 (`-20`). One file at a time, each in a folder of its own, extracted
+and compared with the original; a file a tool does not take, or gives back
+different, counts at its own size. PMPA's rows are 0.7.0's (the bytes 0.6.0
+writes; `scripts/measure.sh`).
+
+| set | files | size | packMP3 3.0m | packMP2 0.8.5 | balrogg -20 | PMPA 0.7.0 |
+|---|---|---|---|---|---|---|
+| Layer III (MP3), the corpus's | 11 | 24.2 MB | 84.36% | (takes none) | 81.63% | **81.11%** |
+| MP3 with a cover, archive.org | 55 | 56.9 MB | 82.49% (refuses 4) | (takes none) | 81.98% | **76.63%** |
+| Layer II (MP2), samples.ffmpeg.org | 53 | 42.9 MB | 80.49% | 77.14% (refuses 2) | (takes none) | **72.15%** |
+| Layer I (MP1), samples.ffmpeg.org | 3 | 1.1 MB | 62.58% | 59.02% | (takes none) | **51.57%** |
+| Layer II and I, the corpus's `audio/mp2` and `audio/mp1` (FFS) | 120 | 52.4 MB | 85.56% (takes 118) | 82.12% (takes 115) | 99.97% (takes 2) | **76.03%** (takes 119) |
+
+No tool gave back a file different from the one it took: unlike packMP2
+0.8 (18 of the 53 Layer II files back byte for byte) and packMP3 3.0f (29
+Layer II files short of their last bytes), see [[Safety and robustness]].
+The 120th file of the last set is an HTML page, which PMPA refuses.
+
+Speed the same day, two Xeon E5-2697A v4 with other work running ("8 at
+once": `pmpa -th 8`, the others 8 processes; every file compared after):
+
+| | packMP3 3.0m | balrogg -20 | PMPA 0.7.0 |
+|---|---|---|---|
+| Layer III set, compress, 1 thread | **8.9 s** | 18.7 s | 56.4 s |
+| Layer III set, extract, 1 thread | **9.6 s** | 18.9 s | 26.1 s |
+| Layer III set, compress, 8 at once | **2.6 s** | 5.5 s | 17.2 s |
+| Layer III set, extract, 8 at once | **2.8 s** | 5.6 s | 7.2 s |
+
+| | packMP3 3.0m | packMP2 0.8.5 | PMPA 0.7.0 |
+|---|---|---|---|
+| Layer II set, compress, 1 thread | **32.2 s** | 153.0 s | 59.0 s |
+| Layer II set, extract, 1 thread | 36.1 s | 157.3 s | **29.2 s** |
+| Layer II set, compress, 8 at once | **6.8 s** | 29.4 s | 8.2 s |
+| Layer II set, extract, 8 at once | 7.2 s | 30.3 s | **4.1 s** |
+
+Where PMPA's time goes (`perf`, the cover set, one thread): 91% the Layer
+III model, 9% the covers' JPEGs through PJA; and about 45% of compressing
+is the check that extracts every file before it is written (packMP3 does it
+only with `-ver`). PMPA is not slower per MB on MP3 with covers than on
+the Layer III set (2.1 s and 2.4 s a MB, one thread): the cover set is
+2.3 times as large.
+
 ## 0.6.0 against balrogg (11/12/2026)
 
 [balrogg](https://github.com/iczelia/balrogg) 1.7.4 recompresses MP3 (and
@@ -173,8 +221,10 @@ zpaq-std's `-m5` comes closest, and is the slowest by far. With PMPA's
   which adds up the files' sizes (it once took them from `pmpa list`'s
   output, and an awk tripped on a name with a space; the figures published
   then were corrected).
-- **The commands.** packMP3: `packMP3 a -p -nc` (`-nc`: cover art kept as
-  it is, as PMPA keeps it). packMP2: `packmp2 u`, then `packmp2 c -O -l 9`
+- **The commands.** On 17/12/2026: packMP3 `a` (covers recompressed, as
+  PMPA does through PJA); packMP2 `u` then `c --zpaq 5`; balrogg `-20 e`.
+  Before: packMP3 `a -p -nc` (`-nc`: cover art kept as it is, as PMPA
+  kept it before 0.2.0). packMP2: `packmp2 u`, then `packmp2 c -O -l 9`
   (zstd) or `packmp2 c -O --zpaq 5`. PMPA: `pmpa a -th N`, `pmpa x -th N`.
 
 Everything measured along the way, and what was tried and dropped, is in
