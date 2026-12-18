@@ -16,7 +16,7 @@ older releases refuse cleanly; they freeze in a 0.9.x
   0.8.1's. Layer I and II, the library's API and the 7-Zip plugin's
   records do not change.
 - [PEA](https://github.com/YadeWira/PEA), the family's recompressor of
-  UPX-packed executables, joins the family table.
+  executables (UPX-packed or not), joins the family table.
 - Making the stream lighter still was measured and left out: one set of
   mixer weights in place of three would save about 9% of the work for
   0.41 points on the Layer III set, too close to balrogg -20's 81.63%.
