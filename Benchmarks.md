@@ -31,14 +31,16 @@ Layer II files short of their last bytes), see [[Safety and robustness]].
 The 120th file of the last set is an HTML page, which PMPA refuses.
 
 Speed the same day, two Xeon E5-2697A v4 with other work running ("8 at
-once": `pmpa -th 8`, the others 8 processes; every file compared after):
+once": `pmpa -th 8`, the others 8 processes; every file compared after).
+In square brackets, 0.8.1 the next day, the same bytes as 0.8.0; on one
+thread the difference is within the noise of a busy machine:
 
-| | packMP3 3.0m | balrogg -20 | PMPA 0.8.0 (0.7.0) |
+| | packMP3 3.0m | balrogg -20 | PMPA 0.8.0 (0.7.0) [0.8.1, 18/12] |
 |---|---|---|---|
-| Layer III set, compress, 1 thread | **8.9 s** | 18.7 s | 48.9 s (56.4 s) |
-| Layer III set, extract, 1 thread | **9.6 s** | 18.9 s | 23.7 s (26.1 s) |
-| Layer III set, compress, 8 at once | **2.6 s** | 5.5 s | 16.0 s (17.2 s) |
-| Layer III set, extract, 8 at once | **2.8 s** | 5.6 s | 6.8 s (7.2 s) |
+| Layer III set, compress, 1 thread | **8.9 s** | 18.7 s | 48.9 s (56.4 s) [51.1 s] |
+| Layer III set, extract, 1 thread | **9.6 s** | 18.9 s | 23.7 s (26.1 s) [21.8 s] |
+| Layer III set, compress, 8 at once | **2.6 s** | 5.5 s | 16.0 s (17.2 s) [7.8 s] |
+| Layer III set, extract, 8 at once | **2.8 s** | 5.6 s | 6.8 s (7.2 s) [3.9 s] |
 
 | | packMP3 3.0m | packMP2 0.8.5 | PMPA 0.7.0 and 0.8.0 (the same Layer II code) |
 |---|---|---|---|

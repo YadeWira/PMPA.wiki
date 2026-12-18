@@ -5,6 +5,21 @@ formats are not frozen yet: a release may write a new stream version, which
 older releases refuse cleanly; they freeze in a 0.9.x
 ([doc/STABILITY.md](https://github.com/YadeWira/PMPA/blob/main/doc/STABILITY.md)).
 
+## [0.8.1](https://github.com/YadeWira/PMPA/releases/tag/v0.8.1) (18/12/2026)
+
+- **MP3 on several threads about twice as fast.** Each thread's
+  FreePascal heap kept only 4 empty blocks of memory and handed the rest
+  back to the system, to map them again a moment later: compressing the
+  largest file on 4 threads took 824,000 page faults, now 9,000. The
+  Layer III set with `-th 8`: 16.7 s -> 7.8 s to compress, 6.9 s -> 3.9 s
+  to extract; every MPEG file of the corpus with `-th 8`, 18.6 s -> 9.5 s.
+- A few branches fewer in the Layer III model (about 2% fewer cycles on
+  one thread).
+- The same bytes: a `.pmpa` from 0.8.1 is identical to 0.8.0's (stream
+  version 11), so either reads the other's files. Layer I and II, the
+  library's API and the 7-Zip plugin's records do not change.
+- Each GitHub release now carries its notes, taken from this page.
+
 ## [0.8.0](https://github.com/YadeWira/PMPA/releases/tag/v0.8.0) (17/12/2026)
 
 - **MP3 about 12% faster, both ways.** A new stream version, 11: Layer
