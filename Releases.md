@@ -5,6 +5,22 @@ formats are not frozen yet: a release may write a new stream version, which
 older releases refuse cleanly; they freeze in a 0.9.x
 ([doc/STABILITY.md](https://github.com/YadeWira/PMPA/blob/main/doc/STABILITY.md)).
 
+## [0.8.2](https://github.com/YadeWira/PMPA/releases/tag/v0.8.2) (18/12/2026)
+
+- **MP3 about 5% faster on one thread, both ways** (user cycles on the
+  largest file of the Layer III set: 36.6 G -> 34.6 G to compress, 17.4 G
+  -> 16.5 G to extract). Stream version 11 no longer works out the
+  contexts of the six counters it left out; the arithmetic coder runs
+  inside the model; rebuilding an MP3 writes each pair of values at once.
+- The same bytes: a `.pmpa` from 0.8.2 is identical to 0.8.0's and
+  0.8.1's. Layer I and II, the library's API and the 7-Zip plugin's
+  records do not change.
+- [PEA](https://github.com/YadeWira/PEA), the family's recompressor of
+  UPX-packed executables, joins the family table.
+- Making the stream lighter still was measured and left out: one set of
+  mixer weights in place of three would save about 9% of the work for
+  0.41 points on the Layer III set, too close to balrogg -20's 81.63%.
+
 ## [0.8.1](https://github.com/YadeWira/PMPA/releases/tag/v0.8.1) (18/12/2026)
 
 - **MP3 on several threads about twice as fast.** Each thread's

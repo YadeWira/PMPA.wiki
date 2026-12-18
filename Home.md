@@ -38,12 +38,13 @@ comes back byte for byte, and nothing is written unless it verified.
 | [POA](https://github.com/YadeWira/POA) | Ogg (Vorbis, Opus, FLAC, Speex, Theora) | (new) |
 | [PDA](https://github.com/YadeWira/PDA) | documents (PDF, Office, OpenDocument, EPUB, CHM, ...) | (new) |
 | [PZA](https://github.com/YadeWira/PZA) | deflate streams: zip, gzip, zlib | packZIP |
+| [PEA](https://github.com/YadeWira/PEA) | UPX-packed executables (PE, ELF, Mach-O) | (new) |
 
 | Cousin | What it does | Why a cousin |
 |---|---|---|
 | [PLZO](https://github.com/YadeWira/plzo) | LZO: a compressor (LZO1X) and a recompressor of LZO streams (lzop, kernels and initramfs, squashfs, ...) | a clean-room LZO, byte for byte with LZO 2.10; not a pack* successor |
 
-**Latest release: [0.8.1](https://github.com/YadeWira/PMPA/releases/tag/v0.8.1)**, for Linux
+**Latest release: [0.8.2](https://github.com/YadeWira/PMPA/releases/tag/v0.8.2)**, for Linux
 (x86-64, x86, arm64), macOS (Apple silicon) and Windows (x64, and x86 from
 XP on): [[Installing]]. It is slower than packMP3 (see [[Benchmarks]]).
 
