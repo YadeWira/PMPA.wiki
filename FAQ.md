@@ -39,8 +39,8 @@ is measured against ([[Benchmarks]]).
 
 **Will a `.pmpa` I make today open in later releases?**
 Yes: what a published release wrote is read by every later one. The
-formats are not frozen yet (that comes in a 0.9.x), so an older release
-may not read what a newer one writes
+formats are frozen since 0.9.0; an older release may still not read what a
+newer one writes with a new stream version, and says so
 ([doc/STABILITY.md](https://github.com/YadeWira/PMPA/blob/main/doc/STABILITY.md)).
 
 **Something went wrong. How do I report it?**

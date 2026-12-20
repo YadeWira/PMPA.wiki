@@ -19,8 +19,8 @@ Nothing is written under an output's name unless it verified: `a`
 decompresses its own result and compares it with the input first, and `x`
 checks the size and the BLAKE3 hash the `.pmpa` carries.
 
-What a published release wrote is read by every later one; the formats
-freeze in a 0.9.x
+What a published release wrote is read by every later one; since 0.9.0
+the formats are frozen
 ([doc/STABILITY.md](https://github.com/YadeWira/PMPA/blob/main/doc/STABILITY.md)).
 
 ## The family
@@ -44,7 +44,7 @@ comes back byte for byte, and nothing is written unless it verified.
 |---|---|---|
 | [PLZO](https://github.com/YadeWira/plzo) | LZO: a compressor (LZO1X) and a recompressor of LZO streams (lzop, kernels and initramfs, squashfs, ...) | a clean-room LZO, byte for byte with LZO 2.10; not a pack* successor |
 
-**Latest release: [0.8.2](https://github.com/YadeWira/PMPA/releases/tag/v0.8.2)**, for Linux
+**Latest release: [0.9.0](https://github.com/YadeWira/PMPA/releases/tag/v0.9.0)**, for Linux
 (x86-64, x86, arm64), macOS (Apple silicon) and Windows (x64, and x86 from
 XP on): [[Installing]]. It is slower than packMP3 (see [[Benchmarks]]).
 

@@ -1,9 +1,34 @@
 # Releases
 
-What a published release wrote is read by every release after it. The
-formats are not frozen yet: a release may write a new stream version, which
-older releases refuse cleanly; they freeze in a 0.9.x
+What a published release wrote is read by every release after it. Since
+0.9.0 the formats are frozen: a new kind of picture or segment comes as a
+new stream version, which older releases refuse cleanly
 ([doc/STABILITY.md](https://github.com/YadeWira/PMPA/blob/main/doc/STABILITY.md)).
+
+## [0.9.0](https://github.com/YadeWira/PMPA/releases/tag/v0.9.0) (20/12/2026)
+
+- **The formats are frozen**, as PJA's and PPA's from their 0.9.0: a
+  `.pmpa`, a filter stream or a 7-Zip archive written by 0.9.0, or by any
+  earlier release, is read by every later one, and none of them changes
+  again. Before the freeze: 19,000 damaged streams (none crashed, hung or
+  gave wrong bytes), the `.pmpa` of 0.2.0, 0.3.0, 0.4.0, 0.5.2, 0.7.0 and
+  0.8.2 read back byte for byte, and the documents read against the code.
+- **PNG covers recompressed** (stream version 12): the PNG pictures inside
+  ID3v2 tags now go through [PPA](https://github.com/YadeWira/PPA) 0.9.1,
+  as the JPEG ones go through PJA. The five MP3 with a PNG cover in the
+  covers' set: 4.65 MB -> 3.84 MB (-17.5%); the PNGs alone 2.34 MB ->
+  1.53 MB. JPEG covers, Layer I and II and the rest: the same sizes as
+  0.8.2 (one bit more per picture, its kind).
+- The JPEG covers now go through the PJA PPA brings (0.9.18; 0.9.9 before),
+  which writes the same streams for them and reads every one earlier
+  releases hold.
+- A file with a PNG cover takes PPA's memory while it is compressed: about
+  170 MB on one thread for a 1 MB cover (28 MB before). Time stays about
+  the same.
+- `pmpa info` lists the PNG pictures (`png_pictures`); `pmpa selftest`
+  carries a PNG cover sample and the `.pmpa` 0.8.2 wrote.
+- 0.9.0 reads every `.pmpa` earlier releases wrote; 0.8.2 and earlier
+  refuse 0.9.0's cleanly ("made by a newer PMPA").
 
 ## [0.8.2](https://github.com/YadeWira/PMPA/releases/tag/v0.8.2) (18/12/2026)
 

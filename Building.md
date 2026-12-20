@@ -6,8 +6,9 @@ the tests' source guards).
 ```sh
 git clone https://github.com/YadeWira/PMPA.git
 cd PMPA
-CC=clang pas/build_c.sh build/c          # the C part: PMPA's and the vendored PJA's
-fpc -O3 -dPMPA_FAST -dPJA_FAST -Fupas -Fipas -Fuvendor/pja/pas -Fivendor/pja/pas \
+CC=clang pas/build_c.sh build/c          # the C part: PMPA's, the vendored PPA's and PJA's
+fpc -O3 -dPMPA_FAST -dPPA_FAST -dPJA_FAST -Fupas -Fipas -Fuvendor/ppa/pas -Fivendor/ppa/pas \
+    -Fuvendor/ppa/vendor/pja/pas -Fivendor/ppa/vendor/pja/pas \
     -Fobuild/c -FUbuild -opmpa pas/pmpacli.pas                       # the command
 ./run_tests.sh                                                       # every test
 ```
@@ -16,7 +17,9 @@ fpc -O3 -dPMPA_FAST -dPJA_FAST -Fupas -Fipas -Fuvendor/pja/pas -Fivendor/pja/pas
 `pmpa --version` and `pmpa report` (the test scripts do it).
 
 The C part is the models' hot loops (`pas/pmpal3c.c`), and the covers'
-JPEG model of the vendored PJA 0.9.9 (`vendor/pja`; 0.9.8 in 0.4.0 and 0.5.0): it calls no library, so `build_c.sh` works the same with a cross compiler
+PNG and JPEG codecs of the vendored PPA 0.9.1 (`vendor/ppa`, with the
+libdeflate, zlib-ng and zopfli it brings) and PJA 0.9.18
+(`vendor/ppa/vendor/pja`; before 0.9.0 PJA alone in `vendor/pja`): it calls no library, so `build_c.sh` works the same with a cross compiler
 (`CC=x86_64-w64-mingw32-gcc`, `CC=i686-w64-mingw32-gcc`, `CC="clang -m32"`).
 It writes the same streams as the Pascal it stands for: `PMPA_NOC=1` takes
 the Pascal path, and the suite and CI compare the two on every platform.
