@@ -204,8 +204,8 @@ The archivers save 2 to 16% of MPEG audio, PMPA 19 to 28%. 7-Zip after
 PMPA gains nothing on the MP3 sets and 3.4 points on the MP2 one.
 zpaq-std's `-m5` comes closest, and is the slowest by far. With PMPA's
 7-Zip codec ([[Library and 7-Zip|Library-and-7-Zip]]), `-m0=PMPA -m1=LZMA2
--mx9`: 80.48%, 76.61% and 69.19%. The zpaq-std plugin is still to come
-([[The zpaq-std plugin|The-zpaq-std-plugin]]).
+-mx9`: 80.48%, 76.61% and 69.19%. With the zpaq-std plugin,
+since 0.9.2: [[The zpaq-std plugin|The-zpaq-std-plugin]].
 
 ## How it was measured
 

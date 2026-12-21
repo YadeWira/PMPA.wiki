@@ -44,7 +44,7 @@ comes back byte for byte, and nothing is written unless it verified.
 |---|---|---|
 | [PLZO](https://github.com/YadeWira/plzo) | LZO: a compressor (LZO1X) and a recompressor of LZO streams (lzop, kernels and initramfs, squashfs, ...) | a clean-room LZO, byte for byte with LZO 2.10; not a pack* successor |
 
-**Latest release: [0.9.1](https://github.com/YadeWira/PMPA/releases/tag/v0.9.1)**, for Linux
+**Latest release: [0.9.2](https://github.com/YadeWira/PMPA/releases/tag/v0.9.2)**, for Linux
 (x86-64, x86, arm64), macOS (Apple silicon) and Windows (x64, and x86 from
 XP on): [[Installing]]. It is slower than packMP3 (see [[Benchmarks]]).
 
@@ -57,7 +57,7 @@ XP on): [[Installing]]. It is slower than packMP3 (see [[Benchmarks]]).
 - [[Safety and robustness|Safety-and-robustness]]: damage, fuzzing, full disks, links and kills, against packMP3 and packMP2
 - [[Reporting bugs|Reporting-bugs]]: `pmpa report`, and what it does not send
 - [[Library and 7-Zip|Library-and-7-Zip]]: libpmpa and the 7-Zip plugin (since 0.5.0)
-- [[The zpaq-std plugin|The-zpaq-std-plugin]]: not there yet
+- [[The zpaq-std plugin|The-zpaq-std-plugin]]: the codec `pmpa1`
 - [[Platforms]]: what is built and tested where
 - [[Building]]: from source, and running the tests
 - [[Source layout|Source-layout]] and [[FreePascal pitfalls|FreePascal-pitfalls]]: for contributors

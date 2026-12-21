@@ -5,6 +5,26 @@ What a published release wrote is read by every release after it. Since
 new stream version, which older releases refuse cleanly
 ([doc/STABILITY.md](https://github.com/YadeWira/PMPA/blob/main/doc/STABILITY.md)).
 
+## [0.9.2](https://github.com/YadeWira/PMPA/releases/tag/v0.9.2) (21/12/2026)
+
+- **A plugin for [zpaq-std](https://github.com/YadeWira/zpaq-std): the codec
+  `pmpa1`** (packages `pmpa-0.9.2-zpaqstd-*`). The MP3, MP2 and MP1 files of
+  a zpaq archive get PMPA's model, and every block carries its decoder in
+  ZPAQL, so any zpaq extracts them without the plugin (zpaq 7.15 too).
+  Whole archives, against zpaq-std's `-m5`: 16 MP3 (8.69 MB) 8.33 MB ->
+  7.26 MB; 27 MP2 (4.83 MB) 4.41 MB -> 3.62 MB; a folder of 12 MP3 and 51
+  texts and documents (8.23 MB) 4.00 MB -> 3.65 MB.
+- Its limits: each file is coded alone, so a folder of nearly equal files
+  is smaller without it; cover art is not recompressed (`pmpa` and libpmpa
+  do); without the plugin a zpaq extracts at about 200 to 300 KB/s.
+- **`pmpa1` is frozen from this release**: its stream, what it takes and its
+  ZPAQL decoder never change; a better model will be a new name
+  ([doc/ZPAQSTD.md](https://github.com/YadeWira/PMPA/blob/main/doc/ZPAQSTD.md)).
+- `pmpa-v0.9.2-zpaqstd.tar.gz`: the sources of the plugin, as zpaq-std
+  vendors them.
+- The command, libpmpa and the 7-Zip plugin: the same formats and the same
+  bytes as 0.9.1.
+
 ## [0.9.1](https://github.com/YadeWira/PMPA/releases/tag/v0.9.1) (21/12/2026)
 
 - **7-Zip and the filter: a copied MP3 is found again.** In a solid block
