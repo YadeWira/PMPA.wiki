@@ -5,6 +5,23 @@ What a published release wrote is read by every release after it. Since
 new stream version, which older releases refuse cleanly
 ([doc/STABILITY.md](https://github.com/YadeWira/PMPA/blob/main/doc/STABILITY.md)).
 
+## [0.9.1](https://github.com/YadeWira/PMPA/releases/tag/v0.9.1) (21/12/2026)
+
+- **7-Zip and the filter: a copied MP3 is found again.** In a solid block
+  the files of a folder follow one another, often with no tag between
+  them, and the filter took several as one run: a file copied twice was
+  coded differently at each place, and LZMA2 no longer found the copy. A
+  run now ends before a file's first frame (its Xing, Info or VBRI
+  header). A set of 218 MP3 with 24 copies (133.9 MB, found by PJA's
+  author on encode.su): LZMA2 alone 100.7 MB, 0.9.0 + LZMA2 109.1 MB,
+  0.9.1 + LZMA2 84.6 MB. The sets without copies: the same, or 0.02%
+  larger.
+- **Layer I and II about 5% faster** both ways (one thread, the Layer II
+  set: 189 G -> 179 G cycles to compress, 96 G -> 91 G to extract): the
+  counters the next decisions read are asked of the memory ahead.
+- The same formats: 0.9.0 reads what 0.9.1 writes, and the reverse. A
+  `.pmpa` from the command is the very one 0.9.0 wrote.
+
 ## [0.9.0](https://github.com/YadeWira/PMPA/releases/tag/v0.9.0) (20/12/2026)
 
 - **The formats are frozen**, as PJA's and PPA's from their 0.9.0: a
