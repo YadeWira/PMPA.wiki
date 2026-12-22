@@ -5,6 +5,32 @@ file. Measured on 01/11/2026 ([how](#how-it-was-measured)), every file
 compressed, extracted and compared with the original; a file a tool does
 not take counts at its own size.
 
+## Speed, 0.9.3 (22/12/2026)
+
+The same releases and sets as in the next section, all timed in one
+session on two Xeon E5-2697A v4 with other work running. Wall time, the
+best of three rounds; "8 at once" is `pmpa -th 8`, the others 8 processes.
+Every file extracted was compared with its original (packMP2 refuses 2 of
+the 53 Layer II files):
+
+| Layer III set | packMP3 3.0m | balrogg 1.7.4 -20 | PMPA 0.9.3 |
+|---|---|---|---|
+| compress, 1 thread | **9.0 s** | 20.9 s | 48.1 s |
+| extract, 1 thread | **10.0 s** | 21.2 s | 22.7 s |
+| compress, 8 at once | **2.7 s** | 5.6 s | 7.9 s |
+| extract, 8 at once | **2.8 s** | 5.8 s | 3.8 s |
+
+| Layer II set | packMP3 3.0m | packMP2 0.8.5 (zpaq 5) | PMPA 0.9.3 |
+|---|---|---|---|
+| compress, 1 thread | **34.3 s** | 162.8 s | 58.2 s |
+| extract, 1 thread | 38.2 s | 161.7 s | **29.5 s** |
+| compress, 8 at once | **6.7 s** | 30.7 s | 7.8 s |
+| extract, 8 at once | 7.2 s | 30.3 s | **4.0 s** |
+
+The machine was a little busier than on 17/12: the other tools, the same
+binaries, took up to about 12% longer. Compare within one table, not between
+days.
+
 ## 0.8.0 against the latest releases (17/12/2026)
 
 Each tool's latest release that day: [packMP3](https://github.com/YadeWira/packMP3)
@@ -21,8 +47,8 @@ and the same on Layer I and II.
 |---|---|---|---|---|---|---|
 | Layer III (MP3), the corpus's | 11 | 24.2 MB | 84.36% | (takes none) | 81.63% | **81.18%** |
 | MP3 with a cover, archive.org | 55 | 56.9 MB | 82.49% (refuses 4) | (takes none) | 81.98% | **76.74%** |
-| Layer II (MP2), samples.ffmpeg.org | 53 | 42.9 MB | 80.49% | 77.14% (refuses 2) | (takes none) | **72.15%** |
-| Layer I (MP1), samples.ffmpeg.org | 3 | 1.1 MB | 62.58% | 59.02% | (takes none) | **51.57%** |
+| Layer II (MP2), samples.ffmpeg.org | 53 | 42.9 MB | 80.49% | 77.14% (refuses 2) | (takes none) | **72.16%** |
+| Layer I (MP1), samples.ffmpeg.org | 3 | 1.1 MB | 62.58% | 59.02% | (takes none) | **51.58%** |
 | Layer II and I, the corpus's `audio/mp2` and `audio/mp1` (FFS) | 120 | 52.4 MB | 85.56% (takes 118) | 82.12% (takes 115) | 99.97% (takes 2) | **76.03%** (takes 119) |
 
 No tool gave back a file different from the one it took: unlike packMP2
@@ -185,7 +211,7 @@ Layer II section above).
 PMPA's files all came back byte for byte. Script and raw times:
 `/mnt/IA_LAB/agentes/pmpa/speed/` on the machine where it was measured.
 
-## Against archivers (11/11/2026; PMPA 0.6.0's rows 11/12/2026)
+## Against archivers (11/11/2026; PMPA 0.9.3's columns 22/12/2026, the best of three rounds)
 
 PMPA is the command, one `.pmpa` a file, and the same `.pmpa` files then
 put in one 7-Zip archive, against the
@@ -196,9 +222,9 @@ to write / extract:
 
 | set | PMPA | PMPA, then 7-Zip | 7-Zip | zpaq-std -m5 | zpaq-std -m1 | tar + zstd -19 |
 |---|---|---|---|---|---|---|
-| corpus: every MPEG audio file (24, 31.4 MB) | **80.46%**, 18.1 / 6.8 s | 80.46%, 19.3 / 6.9 s | 95.72%, 2.9 / 0.9 s | 93.55%, 136.7 / 140.9 s | 97.90%, 0.6 / 0.4 s | 95.44%, 6.7 / 0.0 s |
-| MP3 with a cover (55, 56.9 MB) | **76.61%**, 22.6 / 9.2 s | 76.62%, 31.1 / 9.1 s | 95.01%, 5.8 / 1.4 s | 93.30%, 255.6 / 270.6 s | 96.14%, 0.7 / 0.5 s | 94.70%, 8.5 / 0.1 s |
-| MP2 and MP1 from samples.ffmpeg.org (56, 43.9 MB) | 71.66%, 10.7 / 5.6 s | **68.22%**, 13.4 / 5.5 s | 87.35%, 5.1 / 1.3 s | 83.60%, 188.8 / 191.4 s | 94.12%, 0.4 / 0.2 s | 89.58%, 8.3 / 0.1 s |
+| corpus: every MPEG audio file (24, 31.4 MB) | **80.54%**, 9.6 / 4.8 s | 80.55%, 11.4 / 5.0 s | 95.72%, 2.9 / 0.9 s | 93.55%, 136.7 / 140.9 s | 97.90%, 0.6 / 0.4 s | 95.44%, 6.7 / 0.0 s |
+| MP3 with a cover (55, 56.9 MB) | **76.74%**, 15.2 / 6.4 s | 76.75%, 17.8 / 6.8 s | 95.01%, 5.8 / 1.4 s | 93.30%, 255.6 / 270.6 s | 96.14%, 0.7 / 0.5 s | 94.70%, 8.5 / 0.1 s |
+| MP2 and MP1 from samples.ffmpeg.org (56, 43.9 MB) | 71.66%, 8.1 / 3.9 s | **68.22%**, 10.2 / 3.9 s | 87.35%, 5.1 / 1.3 s | 83.60%, 188.8 / 191.4 s | 94.12%, 0.4 / 0.2 s | 89.58%, 8.3 / 0.1 s |
 
 The archivers save 2 to 16% of MPEG audio, PMPA 19 to 28%. 7-Zip after
 PMPA gains nothing on the MP3 sets and 3.4 points on the MP2 one.
