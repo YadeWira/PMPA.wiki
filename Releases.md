@@ -5,6 +5,19 @@ What a published release wrote is read by every release after it. Since
 new stream version, which older releases refuse cleanly
 ([doc/STABILITY.md](https://github.com/YadeWira/PMPA/blob/main/doc/STABILITY.md)).
 
+## [0.9.3](https://github.com/YadeWira/PMPA/releases/tag/v0.9.3) (22/12/2026)
+
+- **The zpaq-std plugin recommends a method for what `pmpa1` leaves**: its
+  card has `fallback_ma` (`bzip3:9` first) and `fallback_m`, which zpaq-std
+  uses with `-rcmd`: for MPEG audio of 63 to 64 MB, files partly in the
+  archive already, and groups with no gain. A 66.50 MB MP3 takes 64.65 MB
+  with `-rcmd -m1`, against 66.54 MB with `-m1`.
+- `pmpa1` is the same: its stream, what it takes and its ZPAQL decoder.
+- `pmpa-v0.9.3-zpaqstd.tar.gz`: the sources of the plugin, as zpaq-std
+  vendors them.
+- The command, libpmpa and the 7-Zip plugin: the same formats and the same
+  bytes as 0.9.2.
+
 ## [0.9.2](https://github.com/YadeWira/PMPA/releases/tag/v0.9.2) (21/12/2026)
 
 - **A plugin for [zpaq-std](https://github.com/YadeWira/zpaq-std): the codec
